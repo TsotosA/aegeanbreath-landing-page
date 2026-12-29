@@ -1,7 +1,7 @@
 # Privacy Policy for Aegean Breath
 
 **Effective Date**: December 5, 2025
-**Last Updated**: March 20, 2026
+**Last Updated**: December 29, 2026
 
 ## Introduction
 
@@ -51,6 +51,10 @@ The App requests specific permissions to function correctly. These permissions a
 ### Foreground Service & Notifications
 *   **Purpose**: To keep the training timer and audio cues running reliably when the screen is off or the app is in the background.
 *   **Permissions**: `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS`.
+
+### Training Reminders
+*   **Purpose**: To send the optional training reminders you turn on in Settings. After your phone restarts, the app sets your reminders again. This happens on your device, and no data leaves it.
+*   **Permissions**: `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS`.
 
 ### Billing
 *   **Purpose**: To process the one-time purchase for the full version of the app via Google Play.

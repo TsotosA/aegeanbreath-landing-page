@@ -57,7 +57,7 @@
             
             <div class="text-sm text-gray-400 mb-12 space-y-1">
                 <p><strong>Effective Date</strong>: December 5, 2025</p>
-                <p><strong>Last Updated</strong>: March 20, 2026</p>
+                <p><strong>Last Updated</strong>: December 29, 2026</p>
             </div>
 
             <div class="prose prose-invert prose-lg max-w-none space-y-8 text-gray-300">
@@ -121,6 +121,12 @@
                     <ul class="list-disc list-inside space-y-2 ml-4">
                         <li><strong>Purpose</strong>: To keep the training timer and audio cues running reliably when the screen is off or the app is in the background.</li>
                         <li><strong>Permissions</strong>: <code class="bg-aegean-surface/50 px-2 py-1 rounded">FOREGROUND_SERVICE</code>, <code class="bg-aegean-surface/50 px-2 py-1 rounded">POST_NOTIFICATIONS</code>.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-aegean-text mt-6 mb-3">Training Reminders</h3>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li><strong>Purpose</strong>: To send the optional training reminders you turn on in Settings. After your phone restarts, the app sets your reminders again. This happens on your device, and no data leaves it.</li>
+                        <li><strong>Permissions</strong>: <code class="bg-aegean-surface/50 px-2 py-1 rounded">RECEIVE_BOOT_COMPLETED</code>, <code class="bg-aegean-surface/50 px-2 py-1 rounded">POST_NOTIFICATIONS</code>.</li>
                     </ul>
 
                     <h3 class="text-xl font-semibold text-aegean-text mt-6 mb-3">Billing</h3>
