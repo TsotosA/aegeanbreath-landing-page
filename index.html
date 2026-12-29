@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <script src="analytics.js"></script>
     <meta charset="UTF-8">
@@ -42,800 +42,1219 @@
         "url": "https://aegeanbreath.com/",
         "installUrl": "https://play.google.com/store/apps/details?id=com.aegeanbreath",
         "screenshot": "https://aegeanbreath.com/screenshots/home.png",
-        "softwareVersion": "1.2026.7"
+        "softwareVersion": "1.2026.8"
     }
     </script>
 
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --surface-0: #FFFFFF;   /* the surface of the sea */
+            --surface-1: #F3F8FB;
+            --surface-2: #E8F1F7;
+            --surface-3: #DCEAF3;   /* the deep */
+            --text: #0B1F2E;
+            --text-2: #3E5566;
+            --text-3: #6C8191;
+            --accent: #0A6CDB;
+            --accent-2: #0E9F87;
+            --on-accent: #FFFFFF;
+            --heart: #D14D61;
+            --gold: #B7860B;
+            --shadow: rgba(11, 31, 46, .25);
+        }
+        :root { --display: 'Manrope', system-ui, sans-serif; --body: 'Manrope', system-ui, sans-serif; --display-weight: 800; --display-track: -0.035em; }
+        :root {
+            --card: color-mix(in srgb, var(--text) 4%, transparent);
+            --card-hover: color-mix(in srgb, var(--text) 7%, transparent);
+            --line: color-mix(in srgb, var(--text) 12%, transparent);
+            --line-strong: color-mix(in srgb, var(--text) 22%, transparent);
+            --radius: 20px;
+            --gutter: clamp(16px, 4vw, 32px);
+            --max: 1180px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
         body {
-            background-color: #011A27;
-            color: #F5F9FA;
+            font-family: var(--body);
+            color: var(--text);
+            background: var(--surface-3);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+            overflow-x: hidden;
         }
-        
-        /* M3 Style Elevation & Surface */
-        .surface-1 { background-color: rgba(0, 229, 255, 0.05); }
-        .surface-2 { background-color: rgba(0, 229, 255, 0.08); }
-        .surface-3 { background-color: rgba(0, 229, 255, 0.11); }
-        
-        .glass-panel {
-            background: rgba(1, 26, 39, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 229, 255, 0.1);
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        ::selection { background: var(--accent); color: var(--on-accent); }
+
+        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+        .tnum { font-variant-numeric: tabular-nums; }
+
+        /* The page descends: each section is a little darker than the last */
+        .depth-0 { background: var(--surface-0); }
+        .depth-1 { background: linear-gradient(var(--surface-0), var(--surface-1)); }
+        .depth-2 { background: linear-gradient(var(--surface-1), var(--surface-2)); }
+        .depth-3 { background: linear-gradient(var(--surface-2), var(--surface-3)); }
+        .depth-4 { background: var(--surface-3); }
+
+        section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
+
+        .eyebrow {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 20px;
+        }
+        .eyebrow .depth { color: var(--text-3); font-variant-numeric: tabular-nums; }
+        .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+
+        h1, h2 { font-family: var(--display); font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: 1.05; }
+        h1 { font-size: clamp(44px, 7vw, 80px); }
+        h2 { font-size: clamp(32px, 4.8vw, 54px); max-width: 18ch; }
+        h1 em, h2 em { font-style: normal; color: var(--accent); }
+        h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); max-width: 54ch; }
+        .section-head { margin-bottom: clamp(40px, 6vw, 64px); display: grid; gap: 20px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            height: 52px; padding: 0 26px; border-radius: 999px;
+            font-weight: 600; font-size: 16px; transition: transform .2s, background .2s, box-shadow .2s;
+            white-space: nowrap;
+        }
+        .btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent); }
+        .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn-ghost { border: 1px solid var(--line-strong); color: var(--text); }
+        .btn-ghost:hover { background: var(--card-hover); }
+        .btn svg { width: 20px; height: 20px; }
+
+        /* Nav */
+        .nav {
+            position: fixed; inset: 0 0 auto 0; z-index: 50;
+            transition: background .3s, border-color .3s, backdrop-filter .3s;
+            border-bottom: 1px solid transparent;
+        }
+        .nav.scrolled { background: color-mix(in srgb, var(--surface-1) 78%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+        .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; }
+        .brand img { width: 40px; height: 40px; }
+        .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; color: var(--text-2); }
+        .nav-links a:not(.btn):hover { color: var(--text); }
+        .nav-links .btn { height: 40px; padding: 0 20px; font-size: 14px; }
+        .menu-btn { display: none; background: none; border: 0; color: var(--text); padding: 8px; cursor: pointer; }
+        .menu-btn svg { width: 26px; height: 26px; }
+
+        @media (max-width: 860px) {
+            .nav-links {
+                position: fixed; inset: 72px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
+                background: color-mix(in srgb, var(--surface-1) 97%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+                padding: 8px var(--gutter) 24px; border-bottom: 1px solid var(--line);
+                transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .25s;
+            }
+            .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+            .nav-links a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+            .nav-links .btn { margin-top: 16px; height: 48px; }
+            .menu-btn { display: block; }
+            .nav.menu-open { background: color-mix(in srgb, var(--surface-1) 97%, transparent); }
         }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #00E5FF 0%, #1DE9B6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* Hero */
+        .hero { padding-top: clamp(120px, 16vw, 168px); padding-bottom: clamp(64px, 8vw, 96px); overflow: hidden; }
+        /* Kept from the current page: soft glows + large faded logo with parallax */
+        .hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .blob { position: absolute; width: 384px; height: 384px; border-radius: 50%; filter: blur(64px); animation: pulse 4s cubic-bezier(.4, 0, .6, 1) infinite; }
+        .blob.a { top: 0; left: 25%; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+        .blob.b { bottom: 0; right: 25%; background: color-mix(in srgb, var(--accent-2) 10%, transparent); animation-delay: 2s; }
+        @keyframes pulse { 50% { opacity: .5; } }
+        .logo-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 96px; opacity: .15; will-change: transform; }
+        .logo-bg img { width: 100%; max-width: 896px; filter: blur(.5px); }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 80px); align-items: center; position: relative; }
+        .hero-copy { display: grid; gap: 28px; }
+        .hero-copy .lede { font-size: clamp(18px, 1.8vw, 21px); }
+        .badge {
+            justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+            font-size: 13px; color: var(--text-2); padding: 6px 14px 6px 10px; border-radius: 999px;
+            border: 1px solid var(--line); background: var(--card);
         }
+        .badge b { color: var(--accent-2); font-weight: 600; }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 15%, transparent); }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+        .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--text-3); }
+        .facts span { display: inline-flex; align-items: center; gap: 8px; }
+        .facts svg { width: 16px; height: 16px; color: var(--accent-2); }
 
-        .phone-frame {
-            border: 8px solid #1e293b;
-            border-radius: 40px;
-            overflow: hidden;
-            position: relative;
-            background: #011A27;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        .hero-visual { position: relative; display: grid; place-items: center; }
+        .rings { position: absolute; inset: 50% auto auto 50%; width: 0; height: 0; }
+        .rings span {
+            position: absolute; left: 50%; top: 50%; border-radius: 50%;
+            border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); transform: translate(-50%, -50%) scale(1);
+            animation: breathe 8s ease-in-out infinite;
         }
-
-        .breathing-circle {
-            animation: breathe 4s ease-in-out infinite;
-        }
-        
-        .breathing-circle-outer {
-            animation: breathe 4s ease-in-out infinite;
-            animation-delay: 0.2s;
-        }
-        
-        .breathing-circle-inner {
-            animation: breathe 4s ease-in-out infinite;
-            animation-delay: 0.4s;
-        }
-        
+        .rings span:nth-child(1) { width: 380px; height: 380px; }
+        .rings span:nth-child(2) { width: 520px; height: 520px; animation-delay: .25s; opacity: .7; }
+        .rings span:nth-child(3) { width: 660px; height: 660px; animation-delay: .5s; opacity: .4; }
         @keyframes breathe {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.6;
-            }
-            50% {
-                transform: scale(1.15);
-                opacity: 0.3;
-            }
+            0%, 100% { transform: translate(-50%, -50%) scale(.92); }
+            50% { transform: translate(-50%, -50%) scale(1.04); }
         }
-        
-        .breathing-person {
-            animation: breathePerson 4s ease-in-out infinite;
+        .phone {
+            position: relative; width: min(300px, 72vw); aspect-ratio: 1080 / 2424;
+            border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #1B3442, #0A1A22);
+            box-shadow: 0 40px 80px -30px var(--shadow), 0 0 0 1px rgba(255, 255, 255, .06) inset;
         }
-        
-        @keyframes breathePerson {
-            0%, 100% {
-                transform: scaleY(1);
-            }
-            50% {
-                transform: scaleY(1.08);
-            }
+        .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; }
+        .breath-cue {
+            position: absolute; left: -12px; bottom: 18%; padding: 10px 16px; border-radius: 14px;
+            background: color-mix(in srgb, var(--surface-1) 85%, transparent); border: 1px solid var(--line-strong);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 20px 40px -20px var(--shadow);
+        }
+        .breath-cue svg { width: 18px; height: 18px; color: var(--accent); }
+        .breath-cue b { color: var(--text); font-weight: 600; }
+
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { margin-top: 24px; }
+            .rings span:nth-child(3) { display: none; }
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        /* Proof strip */
+        .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; }
+        .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .strip-item { padding: 28px 24px; border-left: 1px solid var(--line); }
+        .strip-item:first-child { border-left: 0; padding-left: 0; }
+        .strip-item .num { font-family: var(--display); font-size: 40px; font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: 1; color: var(--text); }
+        .strip-item .lbl { font-size: 14px; color: var(--text-3); margin-top: 8px; }
+        @media (max-width: 760px) {
+            .strip-grid { grid-template-columns: 1fr 1fr; }
+            .strip-item { padding: 22px 16px; }
+            .strip-item:nth-child(odd) { border-left: 0; padding-left: 0; }
+            .strip-item:nth-child(n+3) { border-top: 1px solid var(--line); }
         }
-        ::-webkit-scrollbar-track {
-            background: #011A27;
+
+        /* How it works: a playable session on a dark, underwater stage (the app's own colours) */
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); }
+        .stage {
+            --s-text: #F5F9FA; --s-text-2: #B4CAD6; --s-line: rgba(160, 215, 240, .2); --s-card: rgba(160, 215, 240, .08);
+            --hold: #00E5FF; --rest: #1DE9B6; --pulse: #FF7A8E; --tick: #FFD740; --ink: #01202E; --phase: var(--rest);
+            position: relative; overflow: hidden; border-radius: 28px; color: var(--s-text); isolation: isolate;
+            background: linear-gradient(#0C5578, #063852 38%, #011A27);
+            padding: clamp(18px, 3vw, 36px); box-shadow: 0 40px 80px -40px rgba(1, 26, 39, .7);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #063852;
-            border-radius: 4px;
+        .stage[data-phase=hold] { --phase: var(--hold); }
+        .deep, .rays { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+        .deep { background: #010F18; opacity: 0; will-change: opacity; }
+        .rays i {
+            position: absolute; top: -5%; width: 130px; height: 90%; transform: skewX(12deg); will-change: transform;
+            background: linear-gradient(rgba(190, 240, 255, .17), transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000, transparent); mask-image: linear-gradient(90deg, transparent, #000, transparent);
+            animation: ray 9s ease-in-out infinite alternate;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00E5FF;
+        .rays i:nth-child(1) { left: 8%; }
+        .rays i:nth-child(2) { left: 32%; width: 80px; animation-duration: 12s; }
+        .rays i:nth-child(3) { left: 55%; width: 170px; animation-duration: 11s; }
+        .rays i:nth-child(4) { left: 82%; width: 100px; animation-duration: 14s; }
+        @keyframes ray { to { transform: skewX(12deg) translateX(50px); } }
+        .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .stage button { font: inherit; color: inherit; cursor: pointer; }
+        .stage :focus-visible { outline: 3px solid var(--tick); outline-offset: 3px; }
+
+        .rail { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: clamp(20px, 3vw, 32px); }
+        .rail li { border-top: 3px solid var(--s-line); padding-top: 12px; font-size: 14px; line-height: 1.4; color: var(--s-text-2); transition: border-color .3s; }
+        .rail b { display: block; font-size: 16px; color: var(--s-text); }
+        .rail li.on { border-color: var(--tick); }
+
+        .stage-main { display: grid; grid-template-columns: 292px minmax(0, 1fr) 292px; gap: clamp(20px, 2.6vw, 36px); align-items: center; }
+        .stage-label { font-size: 14px; color: var(--s-text-2); }
+        .pb-value { font-size: 60px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+        .slider { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 36px; background: none; cursor: pointer; border-radius: 8px; }
+        .slider::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--hold) var(--fill, 40%), var(--s-line) var(--fill, 40%)); }
+        .slider::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--hold) var(--fill, 40%), var(--s-line) var(--fill, 40%)); }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 3px 10px rgba(0, 0, 0, .4); }
+        .slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 3px 10px rgba(0, 0, 0, .4); }
+
+        .types { display: grid; gap: 6px; margin-top: 14px; }
+        .type { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 12px; text-align: left; background: none; border: 1px solid transparent; border-radius: 14px; padding: 8px 12px; transition: background .2s, border-color .2s; }
+        .type:hover { background: var(--s-card); }
+        .type[aria-pressed=true] { background: var(--s-card); border-color: var(--hold); }
+        .type svg { width: 52px; height: 26px; fill: none; stroke: var(--s-text-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .type[aria-pressed=true] svg { stroke: var(--hold); }
+        .type b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+        .type span span { display: block; font-size: 13px; color: var(--s-text-2); line-height: 1.35; }
+
+        .ring { position: relative; justify-self: center; width: min(100%, 340px); aspect-ratio: 1; background: none; border: 0; border-radius: 50%; display: grid; place-items: center; }
+        .ring > * { grid-area: 1 / 1; }
+        .ring .halo { width: 74%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--phase) 38%, transparent), transparent 70%); will-change: transform; }
+        .ring > svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 6; stroke-linecap: round; }
+        .ring .track { stroke: var(--s-line); }
+        .ring .arc { stroke: var(--phase); stroke-dasharray: 100; stroke-dashoffset: 100; }
+        .ring-text { position: relative; z-index: 1; display: grid; justify-items: center; gap: 2px; }
+        .ring-phase { font-size: 17px; font-weight: 700; color: var(--phase); }
+        .ring-time { font-size: clamp(60px, 7vw, 80px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+        .ring-sub { font-size: 14px; color: var(--s-text-2); }
+        .stage[data-state=idle] .ring .arc { stroke-dashoffset: 0; stroke: var(--rest); }
+        .ring .go { width: 72px; height: 72px; border-radius: 50%; background: var(--rest); color: var(--ink); display: grid; place-items: center; margin-bottom: 10px; transition: transform .2s; }
+        .ring:hover .go { transform: scale(1.07); }
+        .ring .go svg { width: 32px; height: 32px; }
+        .ring-start { font-size: 20px; font-weight: 700; }
+        .stage:not([data-state=idle]) .if-idle, .stage[data-state=idle] .if-live { display: none; }
+
+        .side { display: grid; }
+        .side > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s; display: grid; gap: 14px; align-content: center; min-width: 0; }
+        .stage[data-state=idle] .side-plan, .stage:is([data-state=run], [data-state=paused]) .side-live, .stage[data-state=done] .side-review { visibility: visible; opacity: 1; }
+        .side h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+        .side p { font-size: 15px; color: var(--s-text-2); line-height: 1.55; }
+        .side .strong { color: var(--s-text); font-weight: 600; }
+        .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--s-card); border: 1px solid var(--s-line); border-radius: 12px; padding: 4px; }
+        .seg button { font-size: 14px; font-weight: 500; background: none; border: 0; padding: 9px 4px; border-radius: 9px; transition: background .2s; }
+        .seg button:hover { background: var(--s-card); }
+        .seg button[aria-pressed=true] { background: var(--hold); color: var(--ink); font-weight: 700; }
+        .steppers { display: grid; gap: 8px; }
+        .stepper { display: grid; grid-template-columns: 1fr 38px 52px 38px; align-items: center; font-size: 15px; text-align: center; }
+        .stepper > :first-child { text-align: left; }
+        .stepper button { height: 38px; border-radius: 10px; border: 1px solid var(--s-line); background: var(--s-card); font-size: 20px; line-height: 1; }
+        .stepper output { font-weight: 700; }
+        .pill { justify-self: start; border: 1px solid var(--s-line); background: var(--s-card); border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 600; transition: background .2s; }
+        .pill:hover { background: var(--s-line); }
+        .stage [hidden] { display: none; }
+
+        .cue { justify-self: start; background: var(--s-text); color: var(--ink); border-radius: 16px 16px 16px 4px; padding: 10px 16px; font-size: 17px; font-weight: 700; }
+        .cue.pop { animation: pop .3s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes pop { from { transform: translateY(8px) scale(.94); opacity: 0; } }
+        .bpm { display: flex; align-items: center; gap: 12px; }
+        .bpm svg { width: 30px; height: 30px; fill: var(--pulse); }
+        .bpm b { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+        .stage[data-state=run] .bpm svg { animation: beat 1s ease-in-out infinite; }
+        @keyframes beat { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.2); } }
+        .stage .tap { background: var(--rest); color: var(--ink); border: 0; border-radius: 999px; height: 54px; font-weight: 700; font-size: 16px; transition: transform .1s, opacity .2s; }
+        .stage .tap:active { transform: scale(.96); }
+        .stage .tap:disabled { opacity: .35; cursor: default; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
+        .stats b { display: block; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+        .stats span { font-size: 13px; color: var(--s-text-2); }
+        .verdict { border-left: 3px solid var(--load, var(--tick)); padding-left: 14px; }
+        .verdict b { color: var(--load, var(--tick)); }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .profile { position: relative; margin-top: clamp(20px, 3vw, 32px); height: 200px; }
+        .profile svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .profile text { font-family: var(--body); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .profile .dips { fill: url(#dip); stroke: var(--hold); stroke-width: 2; stroke-linejoin: round; }
+        .profile .surface { stroke: var(--rest); stroke-width: 4; stroke-linecap: round; }
+        .profile .max-line { stroke: var(--s-text-2); stroke-width: 1; stroke-dasharray: 3 5; opacity: .6; }
+        .profile .lbl-rest { fill: var(--rest); }
+        .profile .lbl-hold { fill: var(--s-text); transition: opacity .3s; }
+        .stage:not([data-state=idle]) .lbl-hold { opacity: 0; } /* makes room for the pulse line */
+        .profile .lbl-max { fill: var(--s-text-2); font-weight: 500; }
+        .profile .hr { fill: none; stroke: var(--pulse); stroke-width: 2.5; stroke-linejoin: round; }
+        .profile .ticks circle { fill: var(--tick); }
+        .profile .diver { fill: #fff; stroke: var(--phase); stroke-width: 5; }
+        .stage[data-state=idle] :is(.profile .hr, .profile .ticks, .legend .live) { visibility: hidden; }
+        .stage-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 14px; font-size: 13px; color: var(--s-text-2); }
+        .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+
+        @media (max-width: 1060px) {
+            .stage-main { grid-template-columns: 1fr 1fr; }
+            .pick { grid-column: 1 / -1; }
+            .types { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
         }
-        
-        #screenshot-gallery {
-            cursor: grab;
-            user-select: none;
+        @media (max-width: 700px) {
+            .stage { border-radius: 22px; }
+            .stage-main { grid-template-columns: minmax(0, 1fr); }
+            .rail { gap: 8px; }
+            .rail li span { display: none; }
+            .rail b { font-size: 14px; }
+            .ring { width: min(100%, 270px); }
+            .types { grid-template-columns: 1fr; gap: 2px; }
+            .stage:not([data-state=idle]) .pick { display: none; }
+            .profile { height: 170px; }
         }
-        
-        #screenshot-gallery:active {
-            cursor: grabbing;
+
+/* Feature rows */
+        .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+        .feature + .feature { margin-top: clamp(72px, 10vw, 120px); }
+        .feature.flip .feature-media { order: -1; }
+        .feature-copy { display: grid; gap: 18px; }
+        .feature-copy h2 { font-size: clamp(32px, 4.2vw, 48px); }
+        .feature-copy ul { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
+        .feature-copy li { display: flex; gap: 12px; color: var(--text-2); }
+        .feature-copy li svg { width: 20px; height: 20px; color: var(--accent-2); flex-shrink: 0; margin-top: 3px; }
+        .feature-media { position: relative; display: grid; place-items: center; padding: clamp(24px, 4vw, 48px) 0; }
+        .feature-media::before {
+            content: ''; position: absolute; inset: 0; border-radius: 32px;
+            background: radial-gradient(70% 60% at 50% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
         }
-        
-        #screenshot-gallery img {
-            pointer-events: none;
+        .feature-media .phone { width: min(270px, 66vw); }
+        .feature-media.heart::before { background: radial-gradient(70% 60% at 50% 50%, color-mix(in srgb, var(--heart) 12%, transparent), transparent 70%); }
+        @media (max-width: 860px) {
+            .feature { grid-template-columns: 1fr; }
+            .feature.flip .feature-media { order: 0; }
         }
-        
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.3s ease-in-out;
+
+        /* Compact feature grid */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .cell { background: var(--surface-2); padding: 28px; display: grid; gap: 10px; align-content: start; transition: background .2s; }
+        .cell:hover { background: var(--surface-1); }
+        .cell .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); margin-bottom: 6px; }
+        .cell .ico svg { width: 20px; height: 20px; }
+        .cell p { color: var(--text-2); font-size: 15px; }
+        .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+        @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .grid-3 { grid-template-columns: 1fr; } }
+
+        /* Safety */
+        .safety { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+        .rules { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; counter-reset: rule; }
+        .rule { background: var(--surface-2); padding: 22px 24px; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+        .rule::before { counter-increment: rule; content: counter(rule, decimal-leading-zero); font-family: var(--display); font-size: 24px; font-weight: var(--display-weight); letter-spacing: var(--display-track); color: var(--heart); line-height: 1.1; }
+        .rule b { display: block; font-weight: 600; margin-bottom: 2px; }
+        .rule span { color: var(--text-2); font-size: 15px; }
+        @media (max-width: 860px) { .safety { grid-template-columns: 1fr; } }
+
+        /* Pricing */
+        .pricing { display: grid; max-width: 640px; }
+        .price-card .small a { color: var(--accent); white-space: nowrap; margin-left: 4px; }
+        .price-card { border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 2%, transparent)); display: grid; gap: 22px; align-content: start; }
+        .price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+        .price .amt { font-family: var(--display); font-size: clamp(64px, 9vw, 96px); font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: .9; }
+        .price .per { color: var(--text-2); }
+        .price-card ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+        .price-card li { display: flex; gap: 10px; color: var(--text-2); font-size: 15px; }
+        .price-card li svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+        .small { font-size: 13px; color: var(--text-3); }
+        @media (max-width: 480px) { .price-card ul { grid-template-columns: 1fr; } }
+
+        /* Blog */
+        .blog-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+        .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .post { display: grid; gap: 14px; align-content: start; }
+        .post .img { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+        .post img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .post:hover img { transform: scale(1.04); }
+        .post .meta { font-size: 12px; color: var(--text-3); letter-spacing: .04em; text-transform: uppercase; }
+        .post .meta b { color: var(--accent-2); font-weight: 600; }
+        .post h3 { font-size: 18px; }
+        .post:hover h3 { color: var(--accent); }
+        @media (max-width: 860px) {
+            .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; }
+            .post { scroll-snap-align: start; }
         }
-        
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
-        
-        .mobile-menu-overlay {
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
-        }
-        
-        .mobile-menu-overlay.open {
-            opacity: 1;
-            visibility: visible;
+
+        /* Final CTA + footer */
+        .final { text-align: center; display: grid; justify-items: center; gap: 24px; }
+        .final h2 { max-width: 18ch; }
+        .final .cta-row { justify-content: center; }
+        footer { border-top: 1px solid var(--line); padding: 48px 0; background: var(--surface-3); }
+        .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+        .foot h4 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); font-weight: 600; margin-bottom: 14px; }
+        .foot ul { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--text-2); }
+        .foot a:hover { color: var(--accent); }
+        .feedback { display: grid; gap: 12px; justify-items: start; }
+        .feedback p { font-size: 14px; color: var(--text-2); max-width: 36ch; }
+        .feedback .btn { height: 42px; font-size: 14px; padding: 0 18px; }
+        .copyright { margin-top: 40px; font-size: 13px; color: var(--text-3); }
+        @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .feedback { grid-column: 1 / -1; } }
+
+
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .rings span, .blob { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .side > div, .rail li { transition: none; } .cue.pop, .stage .bpm svg, .rays i { animation: none; }
         }
     </style>
 </head>
-<body class="antialiased selection:bg-aegean-cyan selection:text-aegean-dark">
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-panel transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <a href="#" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                    <img src="aegeanbreathlogo.svg" alt="Aegean Breath Logo" class="w-14 h-14 shadow-lg">
-                    <span class="font-bold text-xl tracking-tight text-aegean-text">Aegean Breath</span>
-                </a>
-                
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#features" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Features</a>
-                     <a href="documentation.html" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Documentation</a>
-                    <a href="#how-it-works" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">How it Works</a>
-                    <a href="#screenshots" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Screenshots</a>
-                    <a href="#pricing" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Pricing</a>
-                    <a href="changelog.html" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Changelog</a>
-                    <a href="blog/index.html" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Blog</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" class="bg-aegean-cyan text-aegean-dark px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-aegean-lagoon transition-all transform hover:scale-105 shadow-lg shadow-aegean-cyan/20">
-                        Download App
-                    </a>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-aegean-cyan transition-colors p-2" aria-label="Toggle menu">
-                    <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </nav>
-    
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu-overlay" class="mobile-menu-overlay fixed inset-0 bg-black/50 z-[60] md:hidden"></div>
-    
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-aegean-dark border-l border-aegean-cyan/20 z-[70] md:hidden overflow-y-auto">
-        <div class="p-6">
-            <div class="flex justify-between items-center mb-8">
-                <span class="font-bold text-xl text-aegean-text">Menu</span>
-                <button id="mobile-menu-close" class="text-gray-300 hover:text-aegean-cyan transition-colors p-2">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-            
-            <nav class="flex flex-col space-y-4">
-                <a href="#features" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Features</a>
-                <a href="documentation.html" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Documentation</a>
-                <a href="#how-it-works" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">How it Works</a>
-                <a href="#screenshots" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Screenshots</a>
-                <a href="#pricing" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Pricing</a>
-                <a href="changelog.html" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Changelog</a>
-                <a href="blog/index.html" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Blog</a>
-                <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" class="bg-aegean-cyan text-aegean-dark px-6 py-3 rounded-full font-semibold text-center hover:bg-aegean-lagoon transition-all mt-4">
-                    Download App
-                </a>
-            </nav>
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="wrap">
+        <a href="#" class="brand"><img src="aegeanbreathlogo.svg" alt="">Aegean Breath</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="#tables">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="documentation.html">Docs</a>
+            <a href="blog/index.html">Blog</a>
+            <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" rel="noopener" class="btn btn-primary">Get the app</a>
         </div>
     </div>
+</nav>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <!-- Background Blobs -->
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-aegean-cyan/10 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-aegean-lagoon/10 rounded-full blur-3xl -z-10 animate-pulse-slow" style="animation-delay: 2s;"></div>
-        
-        <!-- Logo Background -->
-        <div id="logo-parallax" class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none -z-10 pt-24">
-            <img src="aegeanbreathlogo.svg" alt="" class="w-full max-w-4xl h-auto" style="filter: blur(0.5px);">
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="text-center lg:text-left space-y-8">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full surface-2 border border-aegean-cyan/20">
-                        <span class="w-2 h-2 rounded-full bg-aegean-cyan animate-pulse"></span>
-                        <span class="text-sm font-medium text-aegean-cyan">Now available on Android</span>
-                    </div>
-                    
-                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight text-aegean-text">
-                        Master Your <br>
-                        <span class="gradient-text">Breath Hold</span>
-                        <span class="block text-lg lg:text-xl font-medium text-gray-300 mt-4 tracking-normal">Freediving &amp; apnea training app for Android</span>
-                    </h1>
-
-                    <p class="text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        CO2, O2, and progressive apnea tables tailored to you, plus simulated spearfishing sessions (beta). Training load analysis for freedivers and spearos — know when to push harder or ease off.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" class="bg-gradient-to-r from-aegean-cyan to-aegean-lagoon text-aegean-dark px-8 py-4 rounded-full font-bold text-lg hover:opacity-90 transition-all transform hover:translate-y-[-2px] shadow-xl shadow-aegean-cyan/20 flex items-center justify-center gap-2">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414C17.523 15.3414 17.563 15.3414 17.563 15.3414C17.563 15.3414 17.563 15.3414 17.523 15.3414ZM6.361 3.30672L3.958 0.903687C3.806 0.751687 3.559 0.751687 3.406 0.903687C3.254 1.05569 3.254 1.30269 3.406 1.45469L5.727 3.77569C4.069 4.83869 2.924 6.56269 2.608 8.59669H21.425C21.109 6.56369 19.965 4.83969 18.307 3.77569L20.627 1.45469C20.78 1.30269 20.78 1.05569 20.627 0.903687C20.475 0.751687 20.228 0.751687 20.076 0.903687L17.673 3.30672C16.102 2.40272 14.169 1.84969 12.034 1.84969C9.899 1.84969 7.965 2.40272 6.361 3.30672ZM6.849 10.9667C6.849 10.2467 7.433 9.66269 8.153 9.66269C8.873 9.66269 9.457 10.2467 9.457 10.9667C9.457 11.6867 8.873 12.2707 8.153 12.2707C7.433 12.2707 6.849 11.6867 6.849 10.9667ZM14.578 10.9667C14.578 10.2467 15.162 9.66269 15.882 9.66269C16.602 9.66269 17.186 10.2467 17.186 10.9667C17.186 11.6867 16.602 12.2707 15.882 12.2707C15.162 12.2707 14.578 11.6867 14.578 10.9667Z"/></svg>
-                            Get it on Google Play
-                        </a>
-                        <a href="#features" class="px-8 py-4 rounded-full font-bold text-lg border border-aegean-cyan/30 hover:bg-aegean-cyan/10 transition-colors text-aegean-cyan inline-block text-center">
-                            View Features
-                        </a>
-                    </div>
-                    <div class="flex items-center justify-center lg:justify-start gap-4 text-sm text-gray-400">
-                        <span class="flex items-center gap-1">
-                            <svg class="w-4 h-4 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            14-Day Free Trial
-                        </span>
-                        <span class="flex items-center gap-1">
-                            <svg class="w-4 h-4 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            No Subscription
-                        </span>
-                    </div>
-                    
-                    <!-- Feedback CTA - Prominent -->
-                    <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-aegean-gold/20 to-aegean-gold/10 border-2 border-aegean-gold/50 shadow-xl shadow-aegean-gold/20 animate-pulse-slow">
-                        <div class="flex flex-col sm:flex-row items-center gap-4">
-                            <div class="flex-1 text-center sm:text-left">
-                                <h3 class="text-xl font-bold text-aegean-gold mb-1">💬 We'd Love Your Feedback!</h3>
-                                <p class="text-sm text-gray-300">Help us improve Aegean Breath by sharing your thoughts</p>
-                            </div>
-                            <a href="https://forms.gle/SMJ32F7jncEVkvcB9" target="_blank" class="bg-aegean-gold text-aegean-dark px-8 py-3 rounded-full font-bold text-base hover:bg-aegean-gold/90 transition-all transform hover:scale-105 shadow-lg flex items-center gap-2 whitespace-nowrap">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                                Submit Feedback
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Abstract Home Screen Animation -->
-                <div class="relative lg:h-[600px] flex items-center justify-center">
-                    <!-- Phone Container -->
-                    <div class="relative w-[300px] h-[580px] bg-aegean-dark rounded-[40px] border-8 border-aegean-surface/50 shadow-2xl flex flex-col overflow-hidden animate-float">
-                        <!-- Screen Content -->
-                        <div class="flex-1 p-6 flex flex-col relative bg-gradient-to-b from-aegean-dark to-[#001018]">
-                            
-                            <!-- Header Area -->
-                            <div class="flex justify-between items-center mb-8">
-                                <div class="space-y-2">
-                                    <div class="w-32 h-6 bg-aegean-text/10 rounded-full animate-pulse" style="animation-delay: 0.1s"></div>
-                                    <div class="w-20 h-4 bg-aegean-cyan/20 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
-                                </div>
-                                <div class="w-10 h-10 rounded-full bg-aegean-surface border border-aegean-cyan/20"></div>
-                            </div>
-                            
-                            <!-- Stats/Graph Area -->
-                            <div class="w-full h-32 rounded-2xl bg-gradient-to-br from-aegean-surface/50 to-aegean-surface/30 border border-aegean-cyan/10 mb-8 p-4 relative overflow-hidden group">
-                                <div class="absolute bottom-0 left-0 right-0 h-16 opacity-20">
-                                    <!-- Simple SVG Wave -->
-                                    <svg viewBox="0 0 100 20" class="w-full h-full fill-aegean-cyan">
-                                        <path d="M0,10 Q25,20 50,10 T100,10 V20 H0 Z" />
-                                    </svg>
-                                </div>
-                                <div class="flex justify-between items-end h-full relative z-10">
-                                    <div class="w-8 h-16 bg-aegean-cyan/20 rounded-t-lg animate-pulse" style="animation-duration: 2s"></div>
-                                    <div class="w-8 h-10 bg-aegean-cyan/10 rounded-t-lg animate-pulse" style="animation-duration: 2s; animation-delay: 0.2s"></div>
-                                    <div class="w-8 h-20 bg-aegean-cyan/30 rounded-t-lg animate-pulse" style="animation-duration: 2s; animation-delay: 0.4s"></div>
-                                    <div class="w-8 h-12 bg-aegean-cyan/10 rounded-t-lg animate-pulse" style="animation-duration: 2s; animation-delay: 0.6s"></div>
-                                </div>
-                            </div>
-                            
-                            <!-- List Items (Tables) -->
-                            <div class="space-y-4 flex-1">
-                                <!-- Item 1 -->
-                                <div class="w-full h-20 rounded-2xl bg-aegean-surface/30 border border-aegean-cyan/10 p-4 flex items-center gap-4 hover:bg-aegean-surface/50 transition-colors duration-500">
-                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark font-bold opacity-80">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                    </div>
-                                    <div class="flex-1 space-y-2">
-                                        <div class="w-24 h-4 bg-aegean-text/10 rounded-full"></div>
-                                        <div class="w-16 h-3 bg-aegean-text/5 rounded-full"></div>
-                                </div>
-                                    <div class="w-8 h-8 rounded-full border border-aegean-cyan/20 flex items-center justify-center">
-                                        <svg class="w-4 h-4 text-aegean-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                                </div>
-                            </div>
-                            
-                                <!-- Item 2 -->
-                                <div class="w-full h-20 rounded-2xl bg-aegean-surface/30 border border-aegean-cyan/5 p-4 flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-full bg-aegean-surface border border-aegean-cyan/20 flex items-center justify-center text-aegean-cyan">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                                    </div>
-                                    <div class="flex-1 space-y-2">
-                                        <div class="w-28 h-4 bg-aegean-text/10 rounded-full"></div>
-                                        <div class="w-20 h-3 bg-aegean-text/5 rounded-full"></div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Item 3 -->
-                                <div class="w-full h-20 rounded-2xl bg-aegean-surface/30 border border-aegean-cyan/5 p-4 flex items-center gap-4 opacity-60">
-                                    <div class="w-12 h-12 rounded-full bg-aegean-surface border border-aegean-cyan/10 flex items-center justify-center text-aegean-cyan/50">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                                </div>
-                                    <div class="flex-1 space-y-2">
-                                        <div class="w-20 h-4 bg-aegean-text/5 rounded-full"></div>
-                                        <div class="w-12 h-3 bg-aegean-text/5 rounded-full"></div>
-                                </div>
-                            </div>
-                            </div>
-
-                            <!-- FAB -->
-                            <div class="absolute bottom-8 right-6 w-14 h-14 rounded-full bg-aegean-cyan shadow-[0_0_20px_rgba(0,229,255,0.3)] flex items-center justify-center text-aegean-dark animate-pulse-slow">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Value Prop / Features Grid -->
-    <section id="features" class="py-24" style="background-color: rgba(6, 56, 82, 0.3);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-aegean-text">Everything You Need to Progress</h2>
-                <p class="text-xl text-gray-400">Whether you're just starting out or chasing a new personal best, Aegean adapts to where you are.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Auto-Generated Tables</h3>
-                    <p class="text-gray-400 leading-relaxed">CO2, O2, Progressive, and Custom tables — auto-generated from your max hold. Pick a difficulty preset or build your own. Or simulate a Spearfishing session (beta): 30 minutes, an hour, of realistic dives.</p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Training Load & Smart Suggestions</h3>
-                    <p class="text-gray-400 leading-relaxed">Color-coded badges show your training load per table. The app analyzes your completion rate and effort to tell you when to push harder or ease off.</p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Bluetooth Heart Rate</h3>
-                    <p class="text-gray-400 leading-relaxed">Connect your HR monitor to see exactly how your body reacts to low oxygen. Visualize your dive reflex in real-time.</p>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Eyes-Free Training</h3>
-                    <p class="text-gray-400 leading-relaxed">Voice cues, beeps, and vibration — fully configurable so you can train eyes-closed. No need to look at your screen.</p>
-                </div>
-
-                <!-- Feature 5 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Contraction Tracking</h3>
-                    <p class="text-gray-400 leading-relaxed">Log when your contractions start. Analyze your tolerance phase and learn to get comfortable with the uncomfortable.</p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="p-8 rounded-3xl surface-1 hover:surface-2 transition-colors border border-white/5">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mb-6">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Offline & Private</h3>
-                    <p class="text-gray-400 leading-relaxed">Your data stays on your device. No accounts, no cloud sync, no internet required. Export and import backups anytime.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works / Steps -->
-    <section id="how-it-works" class="py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-aegean-text">Start Training in Minutes</h2>
-                <p class="text-xl text-gray-400">One breath-hold test. That's all the app needs to build your entire training program.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 mb-16">
-                <!-- Step 1 -->
-                <div class="relative p-8 rounded-3xl surface-1 border border-white/5 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mx-auto mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <div class="text-sm font-bold text-aegean-cyan mb-3">Step 1</div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Record Your Max Hold</h3>
-                    <p class="text-gray-400">One best-effort breath hold. The app uses this to generate every table at the right intensity for you.</p>
-                    <!-- Connector arrow (hidden on mobile) -->
-                    <div class="hidden md:block absolute -right-5 top-1/2 -translate-y-1/2 text-aegean-cyan/30 z-10">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="relative p-8 rounded-3xl surface-1 border border-white/5 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mx-auto mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
-                    </div>
-                    <div class="text-sm font-bold text-aegean-cyan mb-3">Step 2</div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Pick a Table</h3>
-                    <p class="text-gray-400">CO2 for tolerance, O2 for adaptation, Progressive for a structured 20-level program, Spearfishing (beta) for a realistic dive session. Or build your own.</p>
-                    <!-- Connector arrow (hidden on mobile) -->
-                    <div class="hidden md:block absolute -right-5 top-1/2 -translate-y-1/2 text-aegean-cyan/30 z-10">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="p-8 rounded-3xl surface-1 border border-white/5 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-aegean-cyan to-aegean-lagoon flex items-center justify-center text-aegean-dark mx-auto mb-6">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <div class="text-sm font-bold text-aegean-cyan mb-3">Step 3</div>
-                    <h3 class="text-xl font-bold mb-3 text-aegean-text">Close Your Eyes & Train</h3>
-                    <p class="text-gray-400">Voice cues and haptics guide you through every breathe and hold phase. No screen needed.</p>
-                </div>
-            </div>
-
-            <!-- Session visualization -->
-            <div class="max-w-3xl mx-auto">
-                <div class="relative p-8 rounded-3xl border border-white/10" style="background-color: rgba(6, 56, 82, 0.6); backdrop-filter: blur(12px);">
-                    <div class="flex items-center justify-between mb-6">
-                        <div>
-                            <div class="text-lg font-bold text-aegean-text">CO2 Tolerance Table</div>
-                            <div class="text-sm text-gray-500">8 rounds &middot; ~18 min</div>
-                        </div>
-                        <div class="flex items-center gap-4 text-xs text-gray-500">
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-aegean-lagoon/60"></span>Breathe</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-aegean-cyan"></span>Hold</span>
-                        </div>
-                    </div>
-                    <!-- Training rounds visualization -->
-                    <div class="space-y-2.5">
-                        <div class="flex gap-1 items-center">
-                            <span class="text-xs text-gray-500 w-6 text-right mr-2">1</span>
-                            <div class="h-7 bg-aegean-lagoon/40 rounded-l-lg border border-aegean-lagoon/30 flex items-center justify-center text-xs text-aegean-lagoon font-medium" style="width: 45%">2:30 breathe</div>
-                            <div class="h-7 bg-aegean-cyan/80 rounded-r-lg flex items-center justify-center text-xs text-aegean-dark font-medium" style="width: 28%">1:30 hold</div>
-                        </div>
-                        <div class="flex gap-1 items-center">
-                            <span class="text-xs text-gray-500 w-6 text-right mr-2">2</span>
-                            <div class="h-7 bg-aegean-lagoon/40 rounded-l-lg border border-aegean-lagoon/30 flex items-center justify-center text-xs text-aegean-lagoon font-medium" style="width: 40%">2:15 breathe</div>
-                            <div class="h-7 bg-aegean-cyan/80 rounded-r-lg flex items-center justify-center text-xs text-aegean-dark font-medium" style="width: 28%">1:30 hold</div>
-                        </div>
-                        <div class="flex gap-1 items-center">
-                            <span class="text-xs text-gray-500 w-6 text-right mr-2">3</span>
-                            <div class="h-7 bg-aegean-lagoon/40 rounded-l-lg border border-aegean-lagoon/30 flex items-center justify-center text-xs text-aegean-lagoon font-medium" style="width: 35%">2:00 breathe</div>
-                            <div class="h-7 bg-aegean-cyan/80 rounded-r-lg flex items-center justify-center text-xs text-aegean-dark font-medium" style="width: 28%">1:30 hold</div>
-                        </div>
-                        <div class="flex gap-1 items-center">
-                            <span class="text-xs text-gray-500 w-6 text-right mr-2">4</span>
-                            <div class="h-7 bg-aegean-lagoon/40 rounded-l-lg border border-aegean-lagoon/30 flex items-center justify-center text-xs text-aegean-lagoon font-medium" style="width: 30%">1:45 breathe</div>
-                            <div class="h-7 bg-aegean-cyan/80 rounded-r-lg flex items-center justify-center text-xs text-aegean-dark font-medium" style="width: 28%">1:30 hold</div>
-                        </div>
-                        <div class="flex gap-1 items-center">
-                            <span class="text-xs text-gray-500 w-6 text-right mr-2">5</span>
-                            <div class="h-7 bg-aegean-lagoon/40 rounded-l-lg border border-aegean-lagoon/30 flex items-center justify-center text-xs text-aegean-lagoon font-medium" style="width: 25%">1:30 breathe</div>
-                            <div class="h-7 bg-aegean-cyan/80 rounded-r-lg flex items-center justify-center text-xs text-aegean-dark font-medium" style="width: 28%">1:30 hold</div>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex items-center gap-2 text-xs text-gray-500">
-                        <svg class="w-4 h-4 text-aegean-cyan/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                        Hold stays constant, rest gets shorter each round &mdash; building your CO2 tolerance
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Screenshots Section -->
-    <section id="screenshots" class="py-24 bg-aegean-surface/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-aegean-text">See It In Action</h2>
-                <p class="text-xl text-gray-400">Simple, dark interface designed for focus and relaxation.</p>
-            </div>
-            
-            <!-- Horizontal Scroll Container -->
-            <div id="screenshot-gallery" class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory custom-scrollbar">
-                <!-- Screenshot 1 -->
-                <div id="shot-1" class="snap-center shrink-0 w-[280px] rounded-[32px] overflow-hidden border-4 border-aegean-surface shadow-2xl hover:scale-105 transition-transform duration-300">
-                    <img src="screenshots/home.png" alt="Home Dashboard" class="w-full h-auto">
-                </div>
-                <!-- Screenshot 2 -->
-                <div id="shot-2" class="snap-center shrink-0 w-[280px] rounded-[32px] overflow-hidden border-4 border-aegean-surface shadow-2xl hover:scale-105 transition-transform duration-300">
-                    <img src="screenshots/create_table.png" alt="Create Table" class="w-full h-auto">
-                </div>
-                <!-- Screenshot 3 -->
-                <div id="shot-3" class="snap-center shrink-0 w-[280px] rounded-[32px] overflow-hidden border-4 border-aegean-surface shadow-2xl hover:scale-105 transition-transform duration-300">
-                    <img src="screenshots/session_hold.png" alt="Session Hold" class="w-full h-auto">
-                </div>
-                <!-- Screenshot 4 -->
-                <div id="shot-4" class="snap-center shrink-0 w-[280px] rounded-[32px] overflow-hidden border-4 border-aegean-surface shadow-2xl hover:scale-105 transition-transform duration-300">
-                    <img src="screenshots/heartrate_graph.png" alt="Heart Rate Graph" class="w-full h-auto">
-                </div>
-                <!-- Screenshot 5 -->
-                <div id="shot-5" class="snap-center shrink-0 w-[280px] rounded-[32px] overflow-hidden border-4 border-aegean-surface shadow-2xl hover:scale-105 transition-transform duration-300">
-                    <img src="screenshots/history_list.png" alt="History List" class="w-full h-auto">
-                </div>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Pricing / USP -->
-    <section id="pricing" class="py-24 bg-gradient-to-b from-aegean-dark to-black">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold mb-6 text-aegean-text">Simple, Fair Pricing</h2>
-            <p class="text-xl text-gray-400 mb-12">One purchase, lifetime access. No subscriptions, no recurring fees.</p>
-            
-            <div class="max-w-xl mx-auto">
-                <div class="p-8 rounded-3xl border-2 border-aegean-cyan bg-aegean-cyan/5">
-                    <h3 class="text-lg font-bold text-aegean-text mb-2">Aegean Breath</h3>
-                    <div class="text-3xl font-bold text-aegean-cyan mb-2">€9.99</div>
-                    <p class="text-xs text-gray-500 mb-4">before local taxes</p>
-                    <div class="text-lg font-semibold text-gray-300 mb-4">One-Time Purchase</div>
-                    <p class="text-sm text-gray-400 mb-6">Pay once, own it forever.</p>
-                    <ul class="space-y-3 text-left text-sm text-gray-300">
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 14-Day Free Trial</li>
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Lifetime Updates</li>
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Offline & Private</li>
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-aegean-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> No Subscription Required</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog / Articles -->
-    <section id="blog" class="py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-aegean-text">Blog</h2>
-                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Tips, techniques, and insights for breath-hold training.</p>
-            </div>
-
-            <div id="blog-articles" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                <!-- Article: Apnea Walks / Lactic Acidosis (newest first) -->
-                <a href="blog/apnea-walks-anaerobic-metabolism-lactic-acidosis.html" class="group rounded-2xl overflow-hidden surface-2 border border-aegean-cyan/10 hover:border-aegean-cyan/30 transition-all hover:translate-y-[-4px] hover:shadow-lg hover:shadow-aegean-cyan/5">
-                    <img src="blog/apnea-walk.jpg" alt="A freediver training on dry land" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="p-6">
-                        <div class="inline-flex items-center gap-2 bg-aegean-lagoon/10 border border-aegean-lagoon/20 rounded-full px-3 py-1 mb-4">
-                            <span class="text-xs text-aegean-lagoon font-medium">Science</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-aegean-text mb-3 group-hover:text-aegean-cyan transition-colors">Apnea Walks and Anaerobic Metabolism: Managing Lactic Acidosis on Dry Land</h3>
-                        <p class="text-sm text-gray-400 mb-4 line-clamp-3">Dynamic breath-holds push muscles into anaerobic overdrive. Here is the science of lactic acidosis — and how structured apnea walks build the buffering capacity to conquer the ascent.</p>
-                        <div class="flex items-center gap-3 text-xs text-gray-500">
-                            <time datetime="2026-04-27">Apr 27, 2026</time>
-                            <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                            <span>14 min read</span>
-                        </div>
-                    </div>
+<!-- Hero -->
+<section class="hero depth-0">
+    <div class="hero-bg" aria-hidden="true">
+        <div class="blob a"></div>
+        <div class="blob b"></div>
+        <div class="logo-bg" id="logo-parallax"><img src="aegeanbreathlogo.svg" alt=""></div>
+    </div>
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <a href="#features" class="badge"><span class="dot"></span><b>New in 1.2026.7</b> Spearfishing sessions (beta)</a>
+            <h1>Hold longer.<br><em>Stay calm.</em></h1>
+            <p class="lede">Breath-hold training for freedivers and spearos. One max-hold test builds every CO2, O2 and progressive table for you, then the app tells you when to push and when to ease off.</p>
+            <div class="cta-row">
+                <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" rel="noopener" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Zm11.2 11.6 2.6 2.6-11.8 6.8 9.2-9.4Zm3.9-3.7 2.8 1.6c.8.5.8 1.6 0 2.1l-2.8 1.6-2.9-3 2.9-2.3ZM5.6 1.8l11.8 6.8-2.6 2.6-9.2-9.4Z"/></svg>
+                    Get it on Google Play
                 </a>
-
-                <!-- Article: Hematological Adaptations / Splenic Contraction -->
-                <a href="blog/hematological-adaptations-apnea-splenic-contraction.html" class="group rounded-2xl overflow-hidden surface-2 border border-aegean-cyan/10 hover:border-aegean-cyan/30 transition-all hover:translate-y-[-4px] hover:shadow-lg hover:shadow-aegean-cyan/5">
-                    <img src="blog/spleen.jpg" alt="An elite freediver descending into dark blue water" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="p-6">
-                        <div class="inline-flex items-center gap-2 bg-aegean-lagoon/10 border border-aegean-lagoon/20 rounded-full px-3 py-1 mb-4">
-                            <span class="text-xs text-aegean-lagoon font-medium">Science</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-aegean-text mb-3 group-hover:text-aegean-cyan transition-colors">Hematological Adaptations in Apnea: The Science of Splenic Contraction</h3>
-                        <p class="text-sm text-gray-400 mb-4 line-clamp-3">Your spleen is a biological scuba tank. Here is how it floods your bloodstream with oxygen-rich red blood cells during a dive session — and how to train it on dry land.</p>
-                        <div class="flex items-center gap-3 text-xs text-gray-500">
-                            <time datetime="2026-04-20">Apr 20, 2026</time>
-                            <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                            <span>12 min read</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Article: Psychology of Apnea -->
-                <a href="blog/psychology-of-apnea-overcoming-panic-response.html" class="group rounded-2xl overflow-hidden surface-2 border border-aegean-cyan/10 hover:border-aegean-cyan/30 transition-all hover:translate-y-[-4px] hover:shadow-lg hover:shadow-aegean-cyan/5">
-                    <img src="blog/psychology.jpg" alt="A freediver surrendering into calm, deep blue water" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="p-6">
-                        <div class="inline-flex items-center gap-2 bg-aegean-lagoon/10 border border-aegean-lagoon/20 rounded-full px-3 py-1 mb-4">
-                            <span class="text-xs text-aegean-lagoon font-medium">Psychology</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-aegean-text mb-3 group-hover:text-aegean-cyan transition-colors">The Psychology of Apnea: Overcoming the Panic Response</h3>
-                        <p class="text-sm text-gray-400 mb-4 line-clamp-3">Your body can hold its breath far longer than your mind will allow. Here is the neuroscience of the false suffocation alarm and how to override it.</p>
-                        <div class="flex items-center gap-3 text-xs text-gray-500">
-                            <time datetime="2026-04-14">Apr 14, 2026</time>
-                            <span class="w-1 h-1 rounded-full bg-gray-600"></span>
-                            <span>14 min read</span>
-                        </div>
-                    </div>
-                </a>
-
-
+                <a href="#tables" class="btn btn-ghost">See how it works</a>
             </div>
-
-            <div class="text-center mt-12">
-                <a href="blog/index.html" class="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-aegean-cyan/30 hover:bg-aegean-cyan/10 transition-colors text-aegean-cyan font-medium">
-                    View all articles
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </a>
+            <div class="facts">
+                <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>14-day free trial</span>
+                <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>€9.99 once, no subscription</span>
+                <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Works offline</span>
             </div>
         </div>
-    </section>
-
-    <!-- Safety Footer -->
-    <section class="py-16 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-red-500/10 border border-red-500/20 rounded-2xl p-6 flex items-start gap-4">
-                <svg class="w-6 h-6 text-red-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                <div>
-                    <h4 class="font-bold text-red-400 mb-1">Safety Warning</h4>
-                    <p class="text-sm text-gray-400">NEVER practice breath holding in water, while driving, or standing up. Always train dry, lying down on a soft surface like a bed or sofa. Blackouts can happen without warning. Train safe.</p>
-                </div>
-            </div>
-            
-            <div class="mt-16 flex flex-col md:flex-row justify-between items-center gap-8">
-                <div class="text-gray-400 text-sm">
-                    &copy; 2026 Aegean Breath. All rights reserved.
-                </div>
-                <div class="flex gap-6 text-sm font-medium">
-                    <a href="PRIVACY_POLICY.html" class="text-gray-400 hover:text-aegean-cyan transition-colors">Privacy Policy</a>
-                    <a href="mailto:tsotos@gmail.com" class="text-gray-400 hover:text-aegean-cyan transition-colors">Contact</a>
-                </div>
+        <div class="hero-visual">
+            <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="phone"><img src="screenshots/session_hold.png" alt="A CO2 table in progress: hold timer at 1:26 with live heart rate of 73 BPM"></div>
+            <div class="breath-cue" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                <span><b>“Thirty seconds”</b> — voice cue</span>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenuClose = document.getElementById('mobile-menu-close');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-        const menuIcon = document.getElementById('menu-icon');
-        const closeIcon = document.getElementById('close-icon');
+<!-- Proof strip -->
+<div class="strip depth-0">
+    <div class="wrap strip-grid">
+        <div class="strip-item"><div class="num">1 test</div><div class="lbl">builds every table</div></div>
+        <div class="strip-item"><div class="num">19</div><div class="lbl">progressive levels</div></div>
+        <div class="strip-item"><div class="num">0</div><div class="lbl">accounts or cloud sync</div></div>
+        <div class="strip-item"><div class="num">€9.99</div><div class="lbl">once, lifetime updates</div></div>
+    </div>
+</div>
 
-        function openMobileMenu() {
-            mobileMenu.classList.add('open');
-            mobileMenuOverlay.classList.add('open');
-            menuIcon.classList.add('hidden');
-            closeIcon.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+<!-- How it works: playable session -->
+<section id="tables" class="depth-1">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow"><span class="depth">−5 m</span> How it works</div>
+            <h2>Your whole program, from <em>one number.</em></h2>
+            <p class="lede">Set your max hold, pick a training and press start. This is a full session, sped up.</p>
+        </div>
+
+        <div class="stage reveal" id="stage" data-state="idle" data-phase="rest">
+            <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="deep" id="deep"></div>
+            <canvas id="sea" aria-hidden="true"></canvas>
+            <ol class="rail" id="rail">
+                <li class="on"><b>1. Test</b><span>One relaxed max hold</span></li>
+                <li class="on"><b>2. Pick</b><span>Five trainings, sized to you</span></li>
+                <li><b>3. Train</b><span>Eyes closed, the app guides you</span></li>
+                <li><b>4. Adapt</b><span>It tells you what to do next</span></li>
+            </ol>
+
+            <div class="stage-main">
+                <div class="pick">
+                    <label class="stage-label" for="pb">Your max hold</label>
+                    <div class="pb-value tnum" id="pb-out">3:00</div>
+                    <input class="slider" type="range" id="pb" min="60" max="360" step="5" value="180">
+                    <div class="types" id="types" role="group" aria-label="Training type">
+                        <button type="button" class="type" data-v="co2" aria-pressed="true"><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 4h9c2 0 1 16 5 16s3-16 5-16h6c2 0 1 16 5 16s3-16 5-16h2c2 0 1 16 5 16s3-16 5-16h2"/></svg><span><b>CO2 table</b><span>Get used to the urge to breathe</span></span></button>
+                        <button type="button" class="type" data-v="o2" aria-pressed="false"><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 4h5c2 0 1 7 5 7s3-7 5-7h4c2 0 1 13 5 13s3-13 5-13h4c2 0 1 20 5 20s3-20 5-20h5"/></svg><span><b>O2 table</b><span>Get used to less oxygen</span></span></button>
+                        <button type="button" class="type" data-v="progressive" aria-pressed="false"><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 24h12v-6h12v-6h12V6h13"/></svg><span><b>Progressive</b><span>Longer holds, one level at a time</span></span></button>
+                        <button type="button" class="type" data-v="dive" aria-pressed="false"><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 13c8-12 22-12 34 0 5 5 9 8 14 9-3-5-3-13 0-18-5 1-9 4-14 9-12 12-26 12-34 0ZM11 11h.1"/></svg><span><b>Spearfishing <small>(beta)</small></b><span>A realistic day of dives</span></span></button>
+                        <button type="button" class="type" data-v="custom" aria-pressed="false"><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 7h22m8 0h18M2 19h10m8 0h30M28 3v8M16 15v8"/></svg><span><b>Custom</b><span>Your own holds, rests and rounds</span></span></button>
+                    </div>
+                </div>
+
+                <button type="button" class="ring" id="ring">
+                    <span class="halo" id="halo"></span>
+                    <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="92"/><circle class="arc" id="arc" cx="100" cy="100" r="92" pathLength="100"/></svg>
+                    <span class="ring-text if-idle">
+                        <span class="go"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></span>
+                        <span class="ring-start">Start session</span>
+                        <span class="ring-sub tnum" id="ring-len"></span>
+                    </span>
+                    <span class="ring-text if-live">
+                        <span class="ring-phase" id="ring-phase"></span>
+                        <span class="ring-time tnum" id="ring-time"></span>
+                        <span class="ring-sub tnum" id="ring-sub"></span>
+                    </span>
+                </button>
+
+                <div class="side">
+                    <div class="side-plan">
+                        <h3 id="plan-title"></h3>
+                        <p id="plan-why"></p>
+                        <p class="strong tnum" id="plan-sum" aria-live="polite"></p>
+                        <div class="seg" id="diff-seg" role="group" aria-label="Difficulty">
+                            <button type="button" data-v="easy" aria-pressed="false">Easy</button>
+                            <button type="button" data-v="normal" aria-pressed="true">Normal</button>
+                            <button type="button" data-v="hard" aria-pressed="false">Hard</button>
+                        </div>
+                        <div class="steppers" id="level-steppers" hidden></div>
+                        <div class="steppers" id="custom-steppers" hidden></div>
+                        <button type="button" class="pill" id="shuffle" hidden>Reshuffle the dives</button>
+                    </div>
+                    <div class="side-live">
+                        <div class="cue" id="cue"></div>
+                        <div class="bpm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.4A4.9 4.9 0 0 1 12 6.300a4.900 4.900 0 0 1 8.500 3.300C20.500 15.700 12 21 12 21Z"/></svg><b class="tnum" id="bpm">72</b><span class="stage-label">BPM from your<br>Bluetooth monitor</span></div>
+                        <button type="button" class="tap" id="tap">Contraction</button>
+                        <p class="tnum" id="tap-count"></p>
+                        <div class="actions">
+                            <button type="button" class="pill" id="sound" aria-pressed="false">Turn voice on</button>
+                            <button type="button" class="pill" id="skip">Skip to the end</button>
+                        </div>
+                    </div>
+                    <div class="side-review">
+                        <h3>Session complete</h3>
+                        <div class="stats tnum"><div><b id="st-rounds"></b><span id="st-rounds-l">rounds</span></div><div><b id="st-bpm"></b><span>lowest BPM</span></div><div><b id="st-con"></b><span>contractions</span></div></div>
+                        <div id="rate-box">
+                            <p style="margin-bottom:8px">If your sessions keep feeling:</p>
+                            <div class="seg" id="rate-seg" role="group" aria-label="How the sessions feel">
+                                <button type="button" data-v="easy">Easy</button>
+                                <button type="button" data-v="optimal">Right</button>
+                                <button type="button" data-v="hard">Too hard</button>
+                            </div>
+                        </div>
+                        <p class="verdict" id="verdict" aria-live="polite"></p>
+                        <div class="actions"><button type="button" class="pill" id="next"></button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile" id="profile"><svg id="profile-svg" role="img"></svg></div>
+            <div class="stage-foot">
+                <div class="legend"><span><i style="background:var(--rest)"></i>Breathe</span><span><i style="background:var(--hold)"></i>Hold, deeper is longer</span><span class="live"><i style="background:var(--pulse)"></i>Pulse</span><span class="live"><i style="background:var(--tick)"></i>Contraction</span></div>
+                <span>For dry training only. Pulse and contractions here are simulated.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature stories -->
+<section id="features" class="depth-2">
+    <div class="wrap">
+        <div class="feature reveal">
+            <div class="feature-copy">
+                <div class="eyebrow"><span class="depth">−10 m</span> Eyes-free</div>
+                <h2>Close your eyes. <em>The app counts.</em></h2>
+                <p class="lede">Voice cues, beeps and vibration guide every breathe and hold phase, each one configurable. Zen Mode strips the screen down to nothing when you do glance at it.</p>
+                <ul>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Separate toggles for voice and beeps</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>One big button to log contractions without looking</li>
+                </ul>
+            </div>
+            <div class="feature-media"><div class="phone"><img src="screenshots/zen_mode.png" alt="Zen Mode during a session: only the contraction button is left on screen" loading="lazy"></div></div>
+        </div>
+
+        <div class="feature flip reveal">
+            <div class="feature-copy">
+                <div class="eyebrow"><span class="depth">−15 m</span> Heart rate</div>
+                <h2>Watch your <em>dive reflex</em> kick in.</h2>
+                <p class="lede">Pair any Bluetooth heart rate monitor, chest strap or watch, and see your pulse drop as your body shifts into oxygen-saving mode. Every hold is charted for later.</p>
+                <ul>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Live BPM during every hold</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Per-session heart rate graphs</li>
+                </ul>
+            </div>
+            <div class="feature-media heart"><div class="phone"><img src="screenshots/heartrate_graph.png" alt="Session heart rate chart: pulse drops during each hold and recovers while breathing" loading="lazy"></div></div>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-copy">
+                <div class="eyebrow"><span class="depth">−20 m</span> Training load</div>
+                <h2>Know when to push, and when to <em>back off.</em></h2>
+                <p class="lede">Each table gets a load badge from your completion rate, perceived effort and trend. When a table gets easy, the app suggests a harder variant. When it is too much, it says so.</p>
+                <ul>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Easy / Optimal / Hard badges per table</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Daily and monthly history views</li>
+                </ul>
+            </div>
+            <div class="feature-media"><div class="phone"><img src="screenshots/training_load.png" alt="Training tables with Easy, Optimal and Hard load badges" loading="lazy"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Everything else -->
+<section class="depth-3" style="padding-top: 0;">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow"><span class="depth">−25 m</span> Also inside</div>
+            <h2>The rest of the kit.</h2>
+        </div>
+        <div class="grid-3 reveal">
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 18c3-6 6-6 9 0s6 6 9 0" opacity=".5"/></svg></div>
+                <h3>Spearfishing sessions<span class="tag">Beta</span></h3>
+                <p>Simulate 5 to 120 minutes of realistic dives, from scouting to hunting to cool-down, with surface intervals that stretch as you tire. Preview the plan before you start.</p>
+            </div>
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m6 7V8"/></svg></div>
+                <h3>19-level progressive program</h3>
+                <p>A structured path from your first tables to long static holds, one level at a time.</p>
+            </div>
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg></div>
+                <h3>Contraction tracking</h3>
+                <p>Log when contractions start and see how your comfortable phase and struggle phase change over weeks.</p>
+            </div>
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+                <h3>Custom tables</h3>
+                <p>Set your own holds, rests and increments. Duplicate checks stop you saving the same table twice.</p>
+            </div>
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 1 1 12 0v3M5 11h14v10H5z"/></svg></div>
+                <h3>Offline and private</h3>
+                <p>No account, no cloud, no internet needed. Your data stays on your phone.</p>
+            </div>
+            <div class="cell">
+                <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 4v12m-5-5 5 5 5-5"/></svg></div>
+                <h3>Backup and restore</h3>
+                <p>Export everything to a file and bring it to a new phone: sessions, stats and table links included.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Safety -->
+<section id="safety" class="depth-3">
+    <div class="wrap safety">
+        <div class="section-head reveal" style="margin-bottom:0">
+            <div class="eyebrow" style="color:var(--heart)"><span class="depth">−30 m</span> Safety first</div>
+            <h2>Dry training only. <em style="color:var(--heart)">Always.</em></h2>
+            <p class="lede">Breath-hold training can cause a blackout without warning. These tables are built for dry, static practice. They are not a substitute for in-water training with a buddy and a certified instructor.</p>
+        </div>
+        <div class="rules reveal">
+            <div class="rule"><div><b>Never in water</b><span>Not in the pool, not in the bath, not in the sea. Ever.</span></div></div>
+            <div class="rule"><div><b>Lie down</b><span>On a bed or sofa, somewhere you can't fall or hit anything.</span></div></div>
+            <div class="rule"><div><b>Never while driving or standing</b><span>Or doing anything else where losing consciousness would be dangerous.</span></div></div>
+            <div class="rule"><div><b>Listen to your body</b><span>Stop if you feel dizzy or unwell. Progress comes from consistency, not from forcing a hold.</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="depth-4">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow"><span class="depth">−35 m</span> Pricing</div>
+            <h2>Pay once. <em>Own it.</em></h2>
+        </div>
+        <div class="pricing reveal">
+            <div class="panel price-card">
+                <div class="price"><span class="amt tnum">€9.99</span><span class="per">one-time purchase</span></div>
+                <ul>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>14-day free trial</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Every feature, no tiers</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Lifetime updates</li>
+                    <li><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>No ads, no account</li>
+                </ul>
+                <div class="cta-row">
+                    <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" rel="noopener" class="btn btn-primary">Start free trial</a>
+                </div>
+                <p class="small">Price before local taxes. Android only for now. <a href="blog/subscription-fatigue-one-time-purchase-freediving-app.html">Why we don't do subscriptions →</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" class="depth-4" style="padding-top:0">
+    <div class="wrap">
+        <div class="blog-head reveal">
+            <div>
+                <div class="eyebrow"><span class="depth">−40 m</span> From the blog</div>
+                <h2>The science behind the hold.</h2>
+            </div>
+            <a href="blog/index.html" class="btn btn-ghost">All articles</a>
+        </div>
+        <div class="posts reveal">
+            <a class="post" href="blog/apnea-walks-anaerobic-metabolism-lactic-acidosis.html">
+                <div class="img"><img src="blog/apnea-walk.jpg" alt="A freediver training on dry land" loading="lazy"></div>
+                <div class="meta"><b>Science</b> · 14 min read</div>
+                <h3>Apnea Walks and Anaerobic Metabolism: Managing Lactic Acidosis on Dry Land</h3>
+            </a>
+            <a class="post" href="blog/hematological-adaptations-apnea-splenic-contraction.html">
+                <div class="img"><img src="blog/spleen.jpg" alt="An elite freediver descending into dark blue water" loading="lazy"></div>
+                <div class="meta"><b>Science</b> · 12 min read</div>
+                <h3>Hematological Adaptations in Apnea: The Science of Splenic Contraction</h3>
+            </a>
+            <a class="post" href="blog/psychology-of-apnea-overcoming-panic-response.html">
+                <div class="img"><img src="blog/psychology.jpg" alt="A freediver surrendering into calm, deep blue water" loading="lazy"></div>
+                <div class="meta"><b>Psychology</b> · 14 min read</div>
+                <h3>The Psychology of Apnea: Overcoming the Panic Response</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="depth-4">
+    <div class="wrap final reveal">
+        <img src="aegeanbreathlogo.svg" alt="" width="72" height="72">
+        <h2>Your next personal best starts <em>lying down.</em></h2>
+        <div class="cta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.aegeanbreath" target="_blank" rel="noopener" class="btn btn-primary">Get it on Google Play</a>
+        </div>
+        <p class="small">14 days free · then €9.99 once</p>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <div class="foot">
+            <div class="feedback">
+                <a href="#" class="brand"><img src="aegeanbreathlogo.svg" alt="">Aegean Breath</a>
+                <p>Built by a freediver, shaped by feedback. Tell us what would make your training better.</p>
+                <a href="https://forms.gle/SMJ32F7jncEVkvcB9" target="_blank" rel="noopener" class="btn btn-ghost">Share feedback</a>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                    <li><a href="changelog.html">Changelog</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>More</h4>
+                <ul>
+                    <li><a href="blog/index.html">Blog</a></li>
+                    <li><a href="PRIVACY_POLICY.html">Privacy policy</a></li>
+                    <li><a href="mailto:tsotos@gmail.com">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">© 2026 Aegean Breath</div>
+    </div>
+</footer>
+
+<script>
+    // Nav: background on scroll, mobile toggle
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    const logoParallax = document.getElementById('logo-parallax');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onScroll = () => {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+        if (!reduceMotion) logoParallax.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    function setMenu(open) {
+        navLinks.classList.toggle('open', open);
+        nav.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', open);
+    }
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // How it works: a playable session. The table rules mirror the app (TableViewModel.generateTable,
+    // ProgressiveTableRepository, DiveSessionGenerator); pulse and contractions are simulated.
+    const $ = id => document.getElementById(id);
+    const stage = $('stage'), svg = $('profile-svg'), profile = $('profile'), pbInput = $('pb');
+    const state = { pb: 180, type: 'co2', diff: 'normal', level: 3, seed: 7, custom: { rounds: 6, hold: 75, holdStep: 10, rest: 120, restStep: -10 } };
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const roundTo5 = v => Math.floor((v + 2) / 5) * 5;
+    const levelMax = n => 30 + n * 30; // level 1 is 1:00, level 19 is 10:00
+
+    const diveMinutes = pb => pb > 240 ? 60 : 30;
+
+    const generators = {
+        co2({ pb, diff }) {
+            const [factor, rounds, dec, minRest] = { easy: [0.375, 10, 5, 15], normal: [0.5, 8, 10, 10], hard: [0.5, 6, 15, 10] }[diff];
+            const hold = Math.max(15, roundTo5(Math.floor(pb * factor)));
+            return Array.from({ length: rounds }, (_, i) => ({ rest: minRest + (rounds - 1 - i) * dec, hold }));
+        },
+        o2({ pb, diff }) {
+            const [sf, ef] = { easy: [0.20, 0.60], normal: [0.45, 0.75], hard: [0.67, 0.833] }[diff];
+            const start = Math.max(5, roundTo5(Math.floor(pb * sf)));
+            const max = Math.max(start + 5, roundTo5(Math.floor(pb * ef)));
+            return Array.from({ length: (max - start) / 5 + 1 }, (_, i) => ({ rest: 60, hold: start + i * 5 }));
+        },
+        progressive({ level }) {
+            const max = levelMax(level), step = max === 60 ? 10 : 15;
+            return Array.from({ length: 5 }, (_, i) => ({ rest: max - (4 - i) * step, hold: max - (4 - i) * step }));
+        },
+        custom({ custom: c }) {
+            return Array.from({ length: c.rounds }, (_, i) => ({ rest: Math.max(5, c.rest + i * c.restStep), hold: c.hold + i * c.holdStep }));
+        },
+        dive({ pb, diff, seed }) {
+            let a = seed * 7919;
+            const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+            const p = {
+                easy: { hunt: [0.45, 0.60], long: [0.65, 0.75], chance: 0.08, from: 2.5, to: 3 },
+                normal: { hunt: [0.55, 0.70], long: [0.75, 0.85], chance: 0.12, from: 2, to: 2.5 },
+                hard: { hunt: [0.60, 0.75], long: [0.78, 0.85], chance: 0.18, from: 2, to: 2.3 }
+            }[diff];
+            const target = diveMinutes(pb) * 60, maxHold = Math.floor(pb * 0.85), snap = v => Math.round(v / 5) * 5, rows = [];
+            let elapsed = 0, prev = null;
+            while (true) {
+                const progress = elapsed / target;
+                const kind = rows.length < 2 || progress < 0.15 ? 'warm-up' : rnd() < p.chance ? 'long dive' : rnd() < 0.25 ? 'scouting' : 'hunting';
+                const [lo, hi] = { 'warm-up': [0.35, 0.5], 'long dive': p.long, scouting: [0.4, 0.55], hunting: p.hunt }[kind];
+                const hold = clamp(snap(pb * (lo + rnd() * (hi - lo)) * (1 - 0.1 * progress)), 10, maxHold);
+                const ratio = p.from + (p.to - p.from) * progress + (prev && prev.kind === 'long dive' ? 0.5 : 0);
+                const rest = prev ? Math.max(60, Math.ceil(prev.hold * ratio / 5) * 5) : 120;
+                if (elapsed + rest + hold > target && rows.length) break;
+                prev = { rest, hold, kind };
+                rows.push(prev);
+                elapsed += rest + hold;
+            }
+            const last = rows[rows.length - 1], easy = clamp(snap(pb * 0.35), 10, maxHold);
+            if (rows.length > 2 && easy < last.hold) Object.assign(last, { hold: easy, kind: 'cool-down' });
+            return rows;
         }
+    };
 
-        function closeMobileMenu() {
-            mobileMenu.classList.remove('open');
-            mobileMenuOverlay.classList.remove('open');
-            menuIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
+    const about = {
+        co2: { title: 'CO2 table', why: 'The holds stay the same while the rests shrink, so CO2 builds up and the urge to breathe stops feeling like an alarm.', sum: r => `${r.length} holds of ${fmt(r[0].hold)}. Rest goes from ${fmt(r[0].rest)} down to ${fmt(r[r.length - 1].rest)}.` },
+        o2: { title: 'O2 table', why: 'The rest stays at one minute while every hold gets longer, so your body learns to work with less oxygen.', sum: r => `${r.length} holds, from ${fmt(r[0].hold)} up to ${fmt(r[r.length - 1].hold)}.` },
+        progressive: { title: 'Progressive', why: 'A ladder of levels, up to ten-minute holds. Finish one comfortably and move up.', sum: r => `5 holds, climbing from ${fmt(r[0].hold)} to ${fmt(r[4].hold)}.` },
+        dive: { title: 'Spearfishing', why: 'Warm-up, scouting, hunting and a long dive when you least expect it. Rests stretch as you tire.', sum: r => `${r.length} dives in ${diveMinutes(state.pb)} minutes. Longest: ${fmt(Math.max(...r.map(x => x.hold)))}.` },
+        custom: { title: 'Custom table', why: 'Build exactly the session you want.', sum: r => `${r.length} holds, ending at ${fmt(r[r.length - 1].hold)}.${r[r.length - 1].hold > state.pb ? ' That is past your max, so ease it back.' : ''}` }
+    };
+    const verdicts = {
+        easy: { load: ['Easy', '#4ADE80'], co2: 'Shorten the starting rest or add rounds.', o2: 'Aim for a longer max hold.', progressive: 'Move up a level.', custom: 'Add rounds, longer holds or less rest.' },
+        optimal: { load: ['Optimal', '#FFD740'], co2: 'Keep training, your CO2 tolerance is building.', o2: 'Stay at this level, it is working.', progressive: 'Stay on this level a little longer.', custom: 'Keep going with this table.' },
+        hard: { load: ['Hard', '#FF7A8E'], co2: 'Take longer rests or fewer rounds.', o2: 'Lower the max hold or rest longer.', progressive: 'Step down a level for now.', custom: 'Try fewer rounds, shorter holds or more rest.' }
+    };
 
-        if (mobileMenuButton) {
-            mobileMenuButton.addEventListener('click', openMobileMenu);
-        }
+    let view, clock = 0, lastFrame = 0, raf = 0, logged = [], phaseIdx = -1, saidThirty = false, rating = 'easy', nextStep = null;
+    const SURFACE = 30;
+    const ease = x => x * x * (3 - 2 * x);
+    // 0 at the surface, 1 at the bottom, for p = 0..1 through a hold
+    const dipShape = p => p < 0.3 ? ease(p / 0.3) : p > 0.7 ? ease((1 - p) / 0.3) : 1;
 
-        if (mobileMenuClose) {
-            mobileMenuClose.addEventListener('click', closeMobileMenu);
-        }
+    function setState(s) {
+        stage.dataset.state = s;
+        [...$('rail').children].forEach((li, i) => li.classList.toggle('on', s === 'idle' ? i < 2 : s === 'done' ? i === 3 : i === 2));
+        $('ring').setAttribute('aria-label', { idle: 'Start session', run: 'Pause session', paused: 'Resume session', done: 'Run the session again' }[s]);
+    }
 
-        if (mobileMenuOverlay) {
-            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
-        }
+    function render() {
+        cancelAnimationFrame(raf); raf = 0; clock = 0; logged = []; phaseIdx = -1;
+        hush();
+        const rows = generators[state.type](state), phases = [];
+        const longest = Math.max(...rows.flatMap(r => [r.rest, r.hold]));
+        let t = 0, ms = 0;
+        rows.forEach((r, i) => ['rest', 'hold'].forEach(kind => {
+            const len = r[kind], play = 700 + 1500 * len / longest; // every phase gets a readable moment
+            phases.push({ kind, round: i, name: r.kind, start: t, len, at: ms, play });
+            t += len; ms += play;
+        }));
+        const squeeze = Math.min(1, 34000 / ms);
+        phases.forEach(p => { p.at *= squeeze; p.play *= squeeze; });
 
-        // Close menu when clicking on a link
-        const mobileMenuLinks = mobileMenu?.querySelectorAll('a');
-        mobileMenuLinks?.forEach(link => {
-            link.addEventListener('click', () => {
-                // Small delay to allow smooth scroll to work
-                setTimeout(closeMobileMenu, 100);
-            });
+        // Simulated pulse: falls through a hold (the dive reflex), recovers while breathing
+        const hr = [];
+        let bpm = 74;
+        phases.forEach(p => {
+            for (let s = 0; s < p.len; s += 5) {
+                const goal = p.kind === 'hold' ? 72 - 22 * Math.min(1, s / state.pb * 1.5) : 80;
+                bpm += (goal - bpm) * 0.22;
+                hr.push([p.start + s, bpm + Math.sin((p.start + s) * 0.05) * 0.8]);
+            }
         });
-
-        // Parallax effect for logo
-        const logoParallax = document.getElementById('logo-parallax');
-        
-        if (logoParallax) {
-            window.addEventListener('scroll', () => {
-                const scrollY = window.scrollY || window.pageYOffset;
-                // Parallax speed - logo moves slower than scroll
-                const parallaxSpeed = 0.3;
-                const parallaxOffset = scrollY * parallaxSpeed;
-                logoParallax.style.transform = `translateY(${parallaxOffset}px)`;
-            });
-            
-            // Initialize on load
-            window.dispatchEvent(new Event('scroll'));
-        }
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const href = this.getAttribute('href');
-                
-                // If href is just "#", scroll to top
-                if (href === '#') {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
-                    return;
-                }
-                
-                // Otherwise, scroll to the target element
-                const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+        // Simulated contractions: they start past ~40% of the max hold, and earlier in later rounds
+        const contractions = [];
+        phases.filter(p => p.kind === 'hold').forEach(p => {
+            for (let s = state.pb * (0.44 - 0.1 * p.round / rows.length); s < p.len - 3; s += Math.max(9, state.pb * 0.07)) contractions.push(p.start + s);
         });
+        view = { rows, phases, total: t, ms: ms * squeeze, hr, contractions };
 
-        // Draggable gallery functionality
-        const gallery = document.getElementById('screenshot-gallery');
-        if (gallery) {
-            let isDown = false;
-            let startX;
-            let scrollLeft;
+        const info = about[state.type], sum = info.sum(rows);
+        const deepest = Math.max(state.pb, ...rows.map(r => r.hold));
+        view.deepest = deepest;
+        $('pb-out').textContent = fmt(state.pb);
+        pbInput.style.setProperty('--fill', `${(state.pb - pbInput.min) / (pbInput.max - pbInput.min) * 100}%`);
+        pbInput.setAttribute('aria-valuetext', `${Math.floor(state.pb / 60)} minutes ${state.pb % 60} seconds`);
+        $('plan-title').textContent = info.title;
+        $('plan-why').textContent = info.why;
+        $('plan-sum').textContent = sum;
+        $('ring-len').textContent = `${Math.round(t / 60)} min in ${Math.round(view.ms / 1000)} seconds`;
+        svg.setAttribute('aria-label', `Session profile. ${sum}`);
+        $('diff-seg').hidden = state.type === 'progressive' || state.type === 'custom';
+        const names = state.type === 'dive' ? ['Relaxed', 'Normal', 'Aggressive'] : ['Easy', 'Normal', 'Hard'];
+        $('diff-seg').querySelectorAll('button').forEach((b, i) => { b.textContent = names[i]; b.setAttribute('aria-pressed', b.dataset.v === state.diff); });
+        $('types').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.type));
+        $('level-steppers').hidden = state.type !== 'progressive';
+        $('custom-steppers').hidden = state.type !== 'custom';
+        $('shuffle').hidden = state.type !== 'dive';
+        drawSteppers();
+        stage.dataset.phase = 'rest';
+        $('deep').style.opacity = 0;
+        setState('idle');
+        draw();
+    }
 
-            gallery.addEventListener('mousedown', (e) => {
-                isDown = true;
-                gallery.style.cursor = 'grabbing';
-                gallery.style.scrollBehavior = 'auto';
-                gallery.style.scrollSnapType = 'none'; // Disable snap during drag
-                startX = e.pageX - gallery.offsetLeft;
-                scrollLeft = gallery.scrollLeft;
-                e.preventDefault();
-            });
+    // Steppers for the level and the custom table
+    const steppers = {
+        level: { box: 'level-steppers', label: 'Level', get: () => state.level, set: v => state.level = v, step: 1, min: 1, max: 19, show: v => v },
+        rounds: { box: 'custom-steppers', label: 'Rounds', step: 1, min: 2, max: 12, show: v => v },
+        hold: { box: 'custom-steppers', label: 'First hold', step: 15, min: 15, max: 180, show: fmt },
+        holdStep: { box: 'custom-steppers', label: 'Hold change', step: 5, min: 0, max: 20, show: v => `+${v}s` },
+        restStep: { box: 'custom-steppers', label: 'Rest change', step: 5, min: -15, max: 15, show: v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}s` }
+    };
+    Object.entries(steppers).forEach(([key, s]) => {
+        s.get ||= () => state.custom[key];
+        s.set ||= v => state.custom[key] = v;
+        const row = document.createElement('div');
+        row.className = 'stepper tnum';
+        row.innerHTML = `<span>${s.label}</span><button type="button" aria-label="${s.label}: less">−</button><output></output><button type="button" aria-label="${s.label}: more">+</button>`;
+        row.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { s.set(clamp(s.get() + (i ? s.step : -s.step), s.min, s.max)); render(); }));
+        s.out = row.querySelector('output');
+        $(s.box).append(row);
+    });
+    function drawSteppers() { Object.values(steppers).forEach(s => s.out.textContent = s.show(s.get())); }
 
-            gallery.addEventListener('mouseleave', () => {
-                if (isDown) {
-                    isDown = false;
-                    gallery.style.cursor = 'grab';
-                    gallery.style.scrollSnapType = 'x mandatory'; // Re-enable snap
-                }
-            });
+    // The table as a dive profile: time runs left to right, a hold's depth is its share of the max hold
+    function draw() {
+        const w = profile.clientWidth, h = profile.clientHeight;
+        if (!w) return;
+        const bottom = h - 24, x = s => 6 + s / view.total * (w - 12);
+        const yMax = SURFACE + state.pb / view.deepest * (bottom - SURFACE);
+        const depth = p => SURFACE + p.len / view.deepest * (bottom - SURFACE);
+        const holds = view.phases.filter(p => p.kind === 'hold'), rests = view.phases.filter(p => p.kind === 'rest');
+        const at = sec => {
+            const p = view.phases.find(q => sec < q.start + q.len) || view.phases[view.phases.length - 1];
+            return [x(sec), p.kind === 'hold' ? SURFACE + dipShape((sec - p.start) / p.len) * (depth(p) - SURFACE) : SURFACE];
+        };
+        Object.assign(view, { w, h, x, at });
+        const dips = holds.map(p => `<path d="M${Array.from({ length: 29 }, (_, i) => at(p.start + Math.min(i / 28, 0.9999) * p.len).map(v => v.toFixed(1)).join()).join('L')}Z"/>`).join('');
+        const surface = rests.map(p => `<path d="M${x(p.start).toFixed(1)},${SURFACE}H${x(p.start + p.len).toFixed(1)}"/>`).join('');
+        // Label every nth round when they would collide, always keeping the last
+        const labels = (list, cls, y) => {
+            const mids = list.map(p => x(p.start + p.len / 2));
+            const step = Math.ceil(38 / Math.min(...mids.slice(1).map((m, i) => m - mids[i])));
+            return list.map((p, i) => (list.length - 1 - i) % step ? '' :
+                `<text class="${cls}" x="${clamp(mids[i], 14, w - 14).toFixed(1)}" y="${y(p).toFixed(1)}" text-anchor="middle">${fmt(p.len)}</text>`).join('');
+        };
+        const hrY = b => SURFACE + 8 + (84 - b) / 36 * (bottom - SURFACE - 16);
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.innerHTML = `
+            <defs>
+                <linearGradient id="dip" gradientUnits="userSpaceOnUse" x1="0" y1="${SURFACE}" x2="0" y2="${bottom}"><stop offset="0" stop-color="#00E5FF" stop-opacity=".04"/><stop offset="1" stop-color="#00E5FF" stop-opacity=".42"/></linearGradient>
+                <clipPath id="hr-clip"><rect id="hr-rect" x="0" y="0" width="0" height="${h}"/></clipPath>
+            </defs>
+            <path class="max-line" d="M0,${yMax.toFixed(1)}H${w}"/>
+            <g class="dips">${dips}</g>
+            <g class="surface">${surface}</g>
+            ${labels(rests, 'lbl-rest', () => SURFACE - 12)}
+            ${labels(holds, 'lbl-hold', p => depth(p) - 9)}
+            <text class="lbl-max" x="0" y="${h - 4}">Dashed line: your max, ${fmt(state.pb)}</text>
+            <path class="hr" clip-path="url(#hr-clip)" d="M${view.hr.map(([s, b]) => `${x(s).toFixed(1)},${hrY(b).toFixed(1)}`).join('L')}"/>
+            <g class="ticks" id="ticks"></g>
+            <circle class="diver" id="diver" r="8" cx="6" cy="${SURFACE}"/>`;
+        logged.forEach(drawTick);
+        if (stage.dataset.state !== 'idle') place(sessionTime());
+    }
+    function drawTick(sec) {
+        const [cx, cy] = view.at(sec), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 4);
+        $('ticks').append(c);
+    }
+    function place(sec) {
+        const [cx, cy] = view.at(sec);
+        $('diver').setAttribute('cx', cx); $('diver').setAttribute('cy', cy);
+        $('hr-rect').setAttribute('width', cx);
+        $('deep').style.opacity = ((cy - SURFACE) / (view.h - SURFACE) * 0.75).toFixed(3);
+    }
 
-            gallery.addEventListener('mouseup', () => {
-                if (isDown) {
-                    isDown = false;
-                    gallery.style.cursor = 'grab';
-                    gallery.style.scrollSnapType = 'x mandatory'; // Re-enable snap
-                }
-            });
+    // Voice cues, with the app's own voice
+    const sounds = {};
+    let voice = false, speaking = null;
+    function hush() { if (speaking) { speaking.pause(); speaking = null; } }
+    function say(text, file) {
+        const cue = $('cue');
+        cue.textContent = `“${text}”`;
+        cue.classList.remove('pop'); void cue.offsetWidth; cue.classList.add('pop');
+        if (!voice) return;
+        hush();
+        speaking = sounds[file] ||= new Audio(`audio/${file}.ogg`);
+        speaking.currentTime = 0;
+        speaking.play().catch(() => {});
+    }
 
-            gallery.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - gallery.offsetLeft;
-                const walk = (x - startX); // 1:1 movement for precise control
-                gallery.scrollLeft = scrollLeft - walk;
-            });
+    const phaseAt = ms => { const i = view.phases.findIndex(p => ms < p.at + p.play); return i < 0 ? view.phases.length - 1 : i; };
+    const sessionTime = () => { const p = view.phases[phaseAt(clock)]; return p.start + clamp((clock - p.at) / p.play, 0, 0.9999) * p.len; };
+    function countText() { $('tap-count').textContent = `${logged.length} contraction${logged.length === 1 ? '' : 's'} logged. Tap to add yours.`; }
+
+    function frame(now) {
+        clock += clamp(now - lastFrame, 0, 1000); lastFrame = now;
+        if (clock >= view.ms) return finish();
+        const i = phaseAt(clock), p = view.phases[i], sec = sessionTime(), left = Math.ceil(p.start + p.len - sec);
+        const hold = p.kind === 'hold';
+        if (i !== phaseIdx) {
+            phaseIdx = i; saidThirty = false;
+            stage.dataset.phase = p.kind;
+            $('ring-phase').textContent = hold ? 'Hold' : 'Breathe';
+            $('ring-sub').textContent = `${state.type === 'dive' ? 'Dive' : 'Round'} ${p.round + 1} of ${view.rows.length}${p.name ? `, ${p.name}` : ''}`;
+            $('tap').disabled = !hold;
+            say(hold ? 'Hold' : 'Breathe', hold ? 'hold' : 'breathe');
+        } else if (!saidThirty && hold && p.len >= 60 && left <= 30 && p.play > 1500) {
+            saidThirty = true;
+            say('Thirty seconds', 'thirty');
         }
+        $('ring-time').textContent = fmt(left);
+        $('arc').style.strokeDashoffset = 100 - (sec - p.start) / p.len * 100;
+        $('bpm').textContent = Math.round((view.hr.find(q => q[0] >= sec) || view.hr[view.hr.length - 1])[1]);
+        while (view.contractions.length && view.contractions[0] <= sec) log(view.contractions.shift());
+        place(sec);
+        raf = requestAnimationFrame(frame);
+    }
+    function log(sec) { logged.push(sec); drawTick(sec); countText(); }
+    // On phones the setup collapses while a session runs, so keep the stage in place
+    const settle = () => { if (innerWidth <= 700) stage.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    function run() {
+        const starting = stage.dataset.state === 'idle';
+        setState('run');
+        if (starting) settle();
+        countText(); lastFrame = performance.now(); raf = requestAnimationFrame(frame);
+    }
+    function pause() { cancelAnimationFrame(raf); raf = 0; hush(); setState('paused'); $('ring-phase').textContent = 'Paused'; phaseIdx = -1; }
 
-    </script>
-    <!-- 100% privacy-first analytics -->
-    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    function finish() {
+        cancelAnimationFrame(raf); raf = 0;
+        clock = view.ms;
+        view.contractions.splice(0).forEach(log);
+        place(view.total - 0.01);
+        $('hr-rect').setAttribute('width', view.w);
+        $('deep').style.opacity = 0;
+        stage.dataset.phase = 'rest';
+        $('arc').style.strokeDashoffset = 0;
+        $('ring-phase').textContent = 'Well done';
+        $('ring-time').textContent = fmt(view.rows.reduce((s, r) => s + r.hold, 0));
+        $('ring-sub').textContent = 'total hold time';
+        $('st-rounds').textContent = `${view.rows.length}/${view.rows.length}`;
+        $('st-rounds-l').textContent = state.type === 'dive' ? 'dives' : 'rounds';
+        $('st-bpm').textContent = Math.round(Math.min(...view.hr.map(q => q[1])));
+        $('st-con').textContent = logged.length;
+        setState('done');
+        say('That was the last one. Kudos!', 'last');
+        rate('easy');
+    }
 
+    // After a few sessions the app reads your load and suggests what to change
+    function rate(r) {
+        rating = r;
+        const dive = state.type === 'dive', order = ['easy', 'normal', 'hard'];
+        $('rate-box').hidden = dive;
+        $('rate-seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === r));
+        nextStep = null;
+        let label = 'Run it again';
+        if (dive) {
+            $('verdict').style.removeProperty('--load');
+            $('verdict').textContent = 'No two days at sea are the same, so every session gets a new set of dives.';
+            label = 'Shuffle a new session';
+            nextStep = () => state.seed++;
+        } else {
+            const v = verdicts[r], [name, color] = v.load, by = { easy: 1, optimal: 0, hard: -1 }[r];
+            $('verdict').style.setProperty('--load', color);
+            $('verdict').innerHTML = `<b>${name}.</b> ${v[state.type]}`;
+            if (state.type === 'progressive' && by && steppers.level.max >= state.level + by && state.level + by >= 1) {
+                label = `Try level ${state.level + by}`;
+                nextStep = () => state.level += by;
+            } else if (state.type === 'custom' && by) {
+                label = 'Adjust the table';
+                nextStep = () => {};
+            } else if (by && order[order.indexOf(state.diff) + by] && state.type !== 'custom') {
+                const d = order[order.indexOf(state.diff) + by];
+                label = `Try the ${d} version`;
+                nextStep = () => state.diff = d;
+            }
+        }
+        $('next').textContent = label;
+    }
+    $('next').addEventListener('click', () => {
+        const change = nextStep;
+        if (change) change();
+        render();
+        if (change) settle(); else run();
+        $('ring').focus({ preventScroll: true });
+    });
+    $('rate-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) rate(b.dataset.v); });
+
+    $('ring').addEventListener('click', () => {
+        const s = stage.dataset.state;
+        if (s === 'run') return pause();
+        if (s === 'done') render();
+        run();
+    });
+    $('skip').addEventListener('click', () => { finish(); $('next').focus({ preventScroll: true }); });
+    $('tap').addEventListener('click', () => { if (stage.dataset.state === 'run') log(sessionTime()); });
+    $('sound').addEventListener('click', () => {
+        voice = !voice;
+        if (!voice) hush();
+        $('sound').setAttribute('aria-pressed', voice);
+        $('sound').textContent = voice ? 'Turn voice off' : 'Turn voice on';
+    });
+    $('shuffle').addEventListener('click', () => { state.seed++; render(); });
+    const levelFor = pb => clamp(Math.floor(pb * 0.7 / 30) - 1, 1, 19);
+    const fitCustom = () => Object.assign(state.custom, { hold: clamp(Math.round(state.pb * 0.4 / 15) * 15, 15, 180), holdStep: state.pb < 120 ? 5 : 10 });
+    pbInput.addEventListener('input', () => { state.pb = +pbInput.value; state.level = levelFor(state.pb); fitCustom(); render(); });
+    $('types').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.type = b.dataset.v; render(); } });
+    $('diff-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.diff = b.dataset.v; render(); } });
+
+    // The sea behind it: bubbles rise while you breathe and stop when you hold
+    const sea = $('sea'), ink = sea.getContext('2d');
+    let bubbles = [], seaOn = false, flow = 1, seaRaf = 0;
+    function sizeSea() {
+        sea.width = stage.clientWidth; sea.height = stage.clientHeight;
+        bubbles = Array.from({ length: Math.round(stage.clientWidth / 26) }, () => ({ x: Math.random() * stage.clientWidth, y: Math.random() * stage.clientHeight, r: 1 + Math.random() ** 3 * 7, p: Math.random() * 6 }));
+        drawSea(0);
+    }
+    function drawSea(now) {
+        const w = stage.clientWidth, h = stage.clientHeight, holding = stage.dataset.phase === 'hold';
+        flow += ((holding ? 0.06 : 1) - flow) * 0.1;
+        ink.clearRect(0, 0, w, h);
+        ink.lineWidth = 1;
+        bubbles.forEach(b => {
+            b.y -= (0.5 + b.r * 0.32) * flow;
+            if (b.y < -10) { b.y = h + 10; b.x = Math.random() * w; }
+            ink.beginPath(); ink.arc(b.x + Math.sin(now / 900 + b.p) * b.r, b.y, b.r, 0, 7);
+            ink.strokeStyle = `rgba(200, 240, 255, ${0.1 + 0.25 * flow})`; ink.stroke();
+        });
+        const live = stage.dataset.state === 'run';
+        $('halo').style.transform = `scale(${holding ? 0.9 : (1 + Math.sin(now / (live ? 420 : 1400)) * 0.12).toFixed(3)})`;
+    }
+    let seaDrawn = 0;
+    function swim(now) {
+        if (!seaOn) return;
+        if (now - seaDrawn > 30) { seaDrawn = now; drawSea(now); } // ~30 fps is plenty for bubbles
+        seaRaf = requestAnimationFrame(swim);
+    }
+    new IntersectionObserver(([e]) => {
+        cancelAnimationFrame(seaRaf);
+        seaOn = e.isIntersecting && !reduceMotion;
+        if (seaOn) seaRaf = requestAnimationFrame(swim);
+        if (!e.isIntersecting && stage.dataset.state === 'run') pause();
+    }).observe(stage);
+
+    state.pb = +pbInput.value; // browsers restore the slider on reload
+    state.level = levelFor(state.pb);
+    fitCustom();
+    render();
+    new ResizeObserver(() => { sizeSea(); if (profile.clientWidth !== view.w || profile.clientHeight !== view.h) draw(); }).observe(stage);
+</script>
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>
 </html>

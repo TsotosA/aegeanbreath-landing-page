@@ -6,19 +6,31 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Light "Santorini" theme. Token names are kept from the original dark theme so page markup
+      // didn't have to change: "dark" is now the page/on-accent white, "text" the dark ink.
       colors: {
         aegean: {
-          dark: '#011A27',
-          surface: '#063852',
-          cyan: '#00E5FF',
-          lagoon: '#1DE9B6',
-          gold: '#FFD740',
-          text: '#F5F9FA',
-          muted: '#94A3B8'
-        }
+          dark: '#FFFFFF',
+          surface: '#D5E5F0',
+          cyan: '#0A6CDB',
+          lagoon: '#0E9F87',
+          gold: '#B7860B',
+          text: '#0B1F2E',
+          muted: '#6C8191'
+        },
+        gray: {
+          300: '#3E5566',
+          400: '#4F6676',
+          500: '#6C8191',
+          600: '#8FA2B0'
+        },
+        red: { 400: '#C53A4C' },
+        green: { 400: '#15803D' },
+        yellow: { 400: '#A16207' },
+        amber: { 400: '#B45309' }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif']
+        sans: ['Manrope', 'sans-serif']
       },
       animation: {
         float: 'float 6s ease-in-out infinite',

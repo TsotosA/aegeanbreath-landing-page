@@ -19,33 +19,33 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #011A27;
-            color: #F5F9FA;
+            background-color: #F7FAFC;
+            color: #0B1F2E;
         }
 
         .glass-panel {
-            background: rgba(1, 26, 39, 0.7);
+            background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(10, 108, 219, 0.1);
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #00E5FF 0%, #1DE9B6 100%);
+            background: linear-gradient(135deg, #0A6CDB 0%, #0E9F87 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .surface-1 { background-color: rgba(0, 229, 255, 0.05); }
-        .surface-2 { background-color: rgba(0, 229, 255, 0.08); }
+        .surface-1 { background-color: rgba(10, 108, 219, 0.05); }
+        .surface-2 { background-color: rgba(10, 108, 219, 0.08); }
 
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #011A27; }
-        ::-webkit-scrollbar-thumb { background: #063852; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00E5FF; }
+        ::-webkit-scrollbar-track { background: #F7FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CFE0EC; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0A6CDB; }
 
         .mobile-menu {
             transform: translateX(100%);
@@ -65,7 +65,7 @@
 
         /* Timeline */
         .timeline-line {
-            background: linear-gradient(to bottom, #00E5FF, #063852 70%, transparent);
+            background: linear-gradient(to bottom, #0A6CDB, #CFE0EC 70%, transparent);
         }
 
         .version-card {
@@ -73,11 +73,11 @@
         }
         .version-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.08);
+            box-shadow: 0 8px 30px rgba(10, 108, 219, 0.08);
         }
 
         .version-dot {
-            box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+            box-shadow: 0 0 12px rgba(10, 108, 219, 0.5);
         }
 
         .version-dot-pulse {
@@ -85,8 +85,8 @@
         }
 
         @keyframes dot-pulse {
-            0%, 100% { box-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
-            50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.7); }
+            0%, 100% { box-shadow: 0 0 8px rgba(10, 108, 219, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(10, 108, 219, 0.7); }
         }
 
         .tag {
@@ -97,9 +97,9 @@
             padding: 2px 8px;
             border-radius: 9999px;
         }
-        .tag-feature { background: rgba(0, 229, 255, 0.15); color: #00E5FF; }
-        .tag-improvement { background: rgba(29, 233, 182, 0.15); color: #1DE9B6; }
-        .tag-fix { background: rgba(255, 215, 64, 0.15); color: #FFD740; }
+        .tag-feature { background: rgba(10, 108, 219, 0.15); color: #0A6CDB; }
+        .tag-improvement { background: rgba(14, 159, 135, 0.15); color: #0E9F87; }
+        .tag-fix { background: rgba(183, 134, 11, 0.15); color: #B7860B; }
     </style>
 </head>
 <body class="antialiased selection:bg-aegean-cyan selection:text-aegean-dark">
@@ -116,8 +116,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="index.html#features" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Features</a>
                     <a href="documentation.html" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Documentation</a>
-                    <a href="index.html#how-it-works" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">How it Works</a>
-                    <a href="index.html#screenshots" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Screenshots</a>
+                    <a href="index.html#tables" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">How it Works</a>
                     <a href="index.html#pricing" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Pricing</a>
                     <a href="changelog.html" class="text-sm font-medium text-aegean-cyan hover:text-aegean-cyan transition-colors">Changelog</a>
                     <a href="index.html#blog" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Blog</a>
@@ -153,8 +152,7 @@
             <nav class="flex flex-col space-y-4">
                 <a href="index.html#features" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Features</a>
                 <a href="documentation.html" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Documentation</a>
-                <a href="index.html#how-it-works" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">How it Works</a>
-                <a href="index.html#screenshots" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Screenshots</a>
+                <a href="index.html#tables" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">How it Works</a>
                 <a href="index.html#pricing" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Pricing</a>
                 <a href="changelog.html" class="text-lg font-medium text-aegean-cyan hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Changelog</a>
                 <a href="index.html#blog" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Blog</a>
@@ -195,14 +193,40 @@
                 <span class="text-xs font-bold tracking-[0.2em] uppercase text-aegean-cyan/60">2026</span>
             </div>
 
-            <!-- v1.2026.7 — Latest -->
+            <!-- v1.2026.8 — Latest -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[9px] top-8 w-[18px] h-[18px] rounded-full bg-aegean-cyan version-dot version-dot-pulse"></div>
                 <div class="version-card rounded-2xl border border-aegean-cyan/20 surface-1 overflow-hidden">
                     <!-- Card header -->
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
-                        <h2 class="text-2xl font-bold text-aegean-text">v1.2026.7</h2>
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
+                        <h2 class="text-2xl font-bold text-aegean-text">v1.2026.8</h2>
                         <span class="text-xs font-semibold bg-gradient-to-r from-aegean-cyan to-aegean-lagoon text-aegean-dark px-3 py-1 rounded-full">Latest</span>
+                        <span class="text-xs text-gray-500 ml-auto">November 2026</span>
+                    </div>
+                    <!-- Card body -->
+                    <div class="px-6 py-5 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-aegean-gold/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-aegean-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="tag tag-fix">Fix</span>
+                                </div>
+                                <p class="text-gray-300">Bug Squashing: &quot;Keep Screen On&quot; now works during Max Breath Hold</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- v1.2026.7 -->
+            <div class="relative pl-10 mb-10">
+                <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <!-- Card header -->
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
+                        <h2 class="text-2xl font-bold text-aegean-text">v1.2026.7</h2>
                         <span class="text-xs text-gray-500 ml-auto">October 2026</span>
                     </div>
                     <!-- Card body -->
@@ -280,9 +304,9 @@
             <!-- v1.2026.6 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
                     <!-- Card header -->
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.6</h2>
                         <span class="text-xs text-gray-500 ml-auto">October 2026</span>
                     </div>
@@ -350,9 +374,9 @@
             <!-- v1.2026.5 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
                     <!-- Card header -->
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.5</h2>
                         <span class="text-xs text-gray-500 ml-auto">May 2026</span>
                     </div>
@@ -431,9 +455,9 @@
             <!-- v1.2026.4 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
                     <!-- Card header -->
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.4</h2>
                         <span class="text-xs text-gray-500 ml-auto">March 2026</span>
                     </div>
@@ -501,8 +525,8 @@
             <!-- v1.2026.3 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.3</h2>
                         <span class="text-xs text-gray-500 ml-auto">March 2026</span>
                     </div>
@@ -536,8 +560,8 @@
             <!-- v1.2026.2 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.2</h2>
                         <span class="text-xs text-gray-500 ml-auto">February 2026</span>
                     </div>
@@ -560,8 +584,8 @@
             <!-- v1.2026.1 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2026.1</h2>
                         <span class="text-xs text-gray-500 ml-auto">January 2026</span>
                     </div>
@@ -590,8 +614,8 @@
             <!-- v1.2025.5 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2025.5</h2>
                         <span class="text-xs text-gray-500 ml-auto">December 2025</span>
                     </div>
@@ -647,8 +671,8 @@
             <!-- v1.2025.4 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2025.4</h2>
                         <span class="text-xs text-gray-500 ml-auto">December 2025</span>
                     </div>
@@ -715,8 +739,8 @@
             <!-- v1.2025.3 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2025.3</h2>
                         <span class="text-xs text-gray-500 ml-auto">December 2025</span>
                     </div>
@@ -761,8 +785,8 @@
             <!-- v1.2025.2 -->
             <div class="relative pl-10 mb-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2025.2</h2>
                         <span class="text-xs text-gray-500 ml-auto">December 2025</span>
                     </div>
@@ -807,8 +831,8 @@
             <!-- v1.2025.1 -->
             <div class="relative pl-10">
                 <div class="absolute -left-[7px] top-8 w-[14px] h-[14px] rounded-full bg-aegean-surface border-2 border-aegean-cyan/30"></div>
-                <div class="version-card rounded-2xl border border-white/5 surface-1 overflow-hidden">
-                    <div class="px-6 pt-6 pb-4 border-b border-white/5 flex flex-wrap items-center gap-3">
+                <div class="version-card rounded-2xl border border-aegean-text/10 surface-1 overflow-hidden">
+                    <div class="px-6 pt-6 pb-4 border-b border-aegean-text/10 flex flex-wrap items-center gap-3">
                         <h2 class="text-2xl font-bold text-aegean-text">v1.2025.1</h2>
                         <span class="text-xs text-gray-500 ml-auto">December 2025</span>
                     </div>
@@ -829,7 +853,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-white/5">
+    <footer class="py-12 border-t border-aegean-text/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-8">
                 <div class="text-gray-400 text-sm">

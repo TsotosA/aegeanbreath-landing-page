@@ -19,22 +19,22 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: #011A27;
-            color: #F5F9FA;
+            background-color: #F7FAFC;
+            color: #0B1F2E;
         }
 
         .glass-panel {
-            background: rgba(1, 26, 39, 0.7);
+            background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(10, 108, 219, 0.1);
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #00E5FF 0%, #1DE9B6 100%);
+            background: linear-gradient(135deg, #0A6CDB 0%, #0E9F87 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -43,14 +43,14 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #011A27;
+            background: #F7FAFC;
         }
         ::-webkit-scrollbar-thumb {
-            background: #063852;
+            background: #CFE0EC;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #00E5FF;
+            background: #0A6CDB;
         }
 
         .doc-section {
@@ -85,13 +85,13 @@
         }
 
         .sidebar-link:hover {
-            border-left-color: #00E5FF;
-            color: #00E5FF;
+            border-left-color: #0A6CDB;
+            color: #0A6CDB;
         }
 
         .sidebar-link.active {
-            border-left-color: #00E5FF;
-            color: #00E5FF;
+            border-left-color: #0A6CDB;
+            color: #0A6CDB;
         }
     </style>
 </head>
@@ -109,8 +109,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="index.html#features" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Features</a>
                     <a href="documentation.html" class="text-sm font-medium text-aegean-cyan hover:text-aegean-cyan transition-colors">Documentation</a>
-                    <a href="index.html#how-it-works" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">How it Works</a>
-                    <a href="index.html#screenshots" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Screenshots</a>
+                    <a href="index.html#tables" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">How it Works</a>
                     <a href="index.html#pricing" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Pricing</a>
                     <a href="changelog.html" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Changelog</a>
                     <a href="index.html#blog" class="text-sm font-medium text-gray-300 hover:text-aegean-cyan transition-colors">Blog</a>
@@ -150,8 +149,7 @@
             <nav class="flex flex-col space-y-4">
                 <a href="index.html#features" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Features</a>
                 <a href="documentation.html" class="text-lg font-medium text-aegean-cyan hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Documentation</a>
-                <a href="index.html#how-it-works" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">How it Works</a>
-                <a href="index.html#screenshots" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Screenshots</a>
+                <a href="index.html#tables" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">How it Works</a>
                 <a href="index.html#pricing" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Pricing</a>
                 <a href="changelog.html" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Changelog</a>
                 <a href="index.html#blog" class="text-lg font-medium text-gray-300 hover:text-aegean-cyan transition-colors py-2 border-b border-aegean-surface/30">Blog</a>
@@ -305,7 +303,7 @@
                             </div>
                             <div class="p-6 rounded-2xl bg-aegean-surface/30 border border-aegean-cyan/10">
                                 <h3 class="text-xl font-bold text-aegean-cyan mb-2">Progressive</h3>
-                                <p class="text-sm">Structured 5-round programs with 20 levels from 60s to 10 minutes. Each level gradually increases hold times (50% to 100% of the target) with fixed 2-minute rest periods.</p>
+                                <p class="text-sm">Structured 5-round programs with 19 levels from 60s to 10 minutes. Each level gradually increases hold times (50% to 100% of the target) with fixed 2-minute rest periods.</p>
                                 <p class="text-sm mt-2 text-gray-500">Training load badges and suggestions tell you when to level up or ease off.</p>
                             </div>
                             <div class="p-6 rounded-2xl bg-aegean-surface/30 border border-aegean-cyan/10">
@@ -547,7 +545,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-16 border-t border-white/5 bg-aegean-dark">
+    <footer class="py-16 border-t border-aegean-text/10 bg-aegean-dark">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-8">
                 <div class="text-gray-400 text-sm">
