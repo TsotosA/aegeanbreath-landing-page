@@ -1,11 +1,11 @@
 # Privacy Policy for Aegean Breath
 
 **Effective Date**: December 5, 2025
-**Last Updated**: December 29, 2026
+**Last Updated**: December 30, 2026
 
 ## Introduction
 
-This Privacy Policy describes how Aegean Breath ("the App", "we", "our") handles your information when you use our Android application. We are committed to protecting your privacy and being transparent about our data practices.
+This Privacy Policy describes how Aegean Breath ("the App", "we", "our") handles your information when you use our Android application. Our website is covered separately under Website Analytics. We are committed to protecting your privacy and being transparent about our data practices.
 
 Aegean Breath is a breath-holding training application designed for freediving and apnea enthusiasts. The App helps you track your training progress, create custom breathing tables, and monitor your performance.
 
@@ -62,15 +62,29 @@ The App requests specific permissions to function correctly. These permissions a
 
 ## Third-Party Services
 
-We strictly limit the use of third-party services to essential functions only.
+In the App, we strictly limit the use of third-party services to essential functions only.
 
 ### Google Play Services
 *   **Billing**: We use Google Play Billing to process payments. Google manages your payment information securely; we do not have access to your credit card details.
 
 ### What We DO NOT Use
-*   **No Analytics**: We do not use Google Analytics, Firebase Analytics, or any other user tracking services.
+*   **No Analytics**: The App does not use Google Analytics, Firebase Analytics, or any other analytics or tracking SDK.
 *   **No Ads**: The app contains no advertisement networks or tracking SDKs.
 *   **No Cloud Storage**: We do not upload your training data to any cloud servers.
+
+## Website Analytics
+
+This section is about our website, www.aegeanbreath.com. It does not apply to the App. We never combine website data with anything from the App.
+
+The website uses these services to show us which pages people visit, where the layout causes problems, and which links bring visitors to us:
+
+*   **Google Analytics 4**: Page visits, approximate location, and device and browser type. It uses cookies.
+*   **Microsoft Clarity**: Clicks, scrolling and mouse movement, shown to us as heatmaps and session recordings. It uses cookies.
+*   **Simple Analytics**: Page visits and referring sites, on some pages. It does not use cookies.
+
+Some links we share include a tag, for example `?ref=email-01`. It tells us which group of messages or which community a visit came from, not who you are.
+
+We do not use this data for advertising or to profile you across other websites and apps. Google and Microsoft handle the data they receive under their own privacy policies: [Google](https://policies.google.com/privacy) and [Microsoft](https://www.microsoft.com/privacy/privacystatement).
 
 ## Log Export
 
@@ -97,7 +111,7 @@ If you have questions, concerns, or requests regarding this Privacy Policy or yo
 
 Aegean Breath is built with a privacy-first philosophy. We believe your training data belongs to you.
 
-*   **No Tracking**: We do not collect usage statistics, crash reports, or personal identifiers.
+*   **No Tracking**: The App does not collect usage statistics, crash reports, or personal identifiers.
 *   **Local Storage**: All tables and session history reside exclusively on your device.
 *   **Ad-Free**: The app contains no advertisements.
 *   **Secure Payments**: We only connect to Google Play for secure license purchases.
