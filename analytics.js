@@ -17,4 +17,13 @@
         t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
         y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', 'wqynhgljsh');
+
+    // Outreach links: ?ref=<tag> becomes a Clarity custom tag and a GA4 event
+    try {
+        var ref = (new URLSearchParams(window.location.search).get('ref') || '').trim();
+        if (/^[a-zA-Z0-9_-]{1,64}$/.test(ref)) {
+            window.clarity('set', 'ref', ref);
+            gtag('event', 'outreach_visit', { ref: ref });
+        }
+    } catch (e) { /* no URLSearchParams in very old browsers */ }
 })();
